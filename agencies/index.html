@@ -20,10 +20,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../services.css?v=4">
-  <script src="../i18n.js?v=9" defer></script>
-  <script src="../app.js?v=13" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=27">
+  <link rel="stylesheet" href="../services.css?v=27">
+  <script src="../i18n.js?v=27" defer></script>
+  <script src="../app.js?v=27" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
@@ -153,9 +153,9 @@
         <div class="service-hero-copy">
           <p class="service-context">For creative agencies and independent designers</p>
           <h1 id="agency-title">Your development partner.</h1>
-          <p>Send us your Figma file or brief. We build launch pages, responsive websites and interactive features. We can work under your brand on individual projects or as an ongoing development partner.</p>
+          <p>We turn your Figma layouts into responsive pages under your brand. Share a file, review a private preview and receive the source code. Every step works by email.</p>
           <div class="service-actions">
-            <a class="service-button service-button-primary" href="#contact">Start with a paid trial</a>
+            <a class="service-button service-button-primary" href="#contact">Prepare a paid trial</a>
             <a class="service-button" href="#rates">See agency rates</a>
           </div>
         </div>
@@ -218,7 +218,7 @@
                 <td>Layout, responsive or accessibility fixes on an existing site</td>
                 <td class="mono-num">From $79</td>
                 <td class="table-action-cell">
-                  <button type="button" class="row-add-btn service-rate-select-btn" data-select-scope="Small website updates (From $79)" data-select-type="Paid trial ($79+)">+ Select</button>
+                  <button type="button" class="row-add-btn service-rate-select-btn" data-select-scope="Small website updates (From $79)" data-select-type="Paid trial ($99+)">+ Select</button>
                 </td>
               </tr>
               <tr>
@@ -279,10 +279,10 @@
       <div class="container">
         <div class="contact-grid">
           <div class="contact-info">
-            <p class="service-context">Paid trial from $79</p>
+            <p class="service-context">Paid trial from $99</p>
             <h2 id="trial-title">Start with one small task.</h2>
             <p class="contact-copy">
-              Send a fix, one design section or a small feature to see how we work before committing to a longer partnership. Replies within one business day.
+              Start with one responsive section from an approved layout. You review the preview and send comments in writing. No calls required.
             </p>
             <ul class="service-trial-includes">
               <li>Fixed scope</li>
@@ -292,34 +292,23 @@
             </ul>
 
             <div class="direct-email-block">
-              <span class="direct-email-label">Direct email</span>
-              <div class="direct-email-row">
-                <a href="mailto:hello@twoframe.studio?subject=Agency%20project" class="direct-email-link">hello@twoframe.studio</a>
-                <button type="button" class="copy-email-btn" id="copy-email-btn">Copy email</button>
-              </div>
+              <strong>Stan &amp; Victor · Written collaboration</strong>
+              <p class="contact-copy" data-i18n="draft.notice">Draft only. Nothing is sent. Paste the brief into your conversation with us.</p>
             </div>
           </div>
 
           <div class="contact-form-wrap">
-            <form id="brief-form" class="brief-form" data-inquiry-form data-form-context="agency" novalidate>
-              <div class="field-row">
-                <label for="client-name">Your name</label>
-                <input id="client-name" name="name" type="text" autocomplete="name" required>
-                <span class="field-error" id="error-name" hidden></span>
-              </div>
+            <form id="brief-form" class="brief-form" onsubmit="return false" data-inquiry-form data-form-context="agency" novalidate>
 
-              <div class="field-row">
-                <label for="client-email">Work email</label>
-                <input id="client-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required>
-                <span class="field-error" id="error-email" hidden></span>
-              </div>
+
+
 
               <fieldset class="choice-fieldset">
                 <legend class="choice-legend">Engagement type</legend>
                 <div class="choice-radio-grid">
                   <label class="choice-radio-option">
-                    <input type="radio" name="type" value="Paid trial ($79+)" checked>
-                    <span>Paid trial ($79+)</span>
+                    <input type="radio" name="type" value="Paid trial ($99+)" checked>
+                    <span>Paid trial ($99+)</span>
                   </label>
                   <label class="choice-radio-option">
                     <input type="radio" name="type" value="Figma to code">
@@ -348,24 +337,17 @@
                 <span class="field-error" id="error-notes" hidden></span>
               </div>
 
-              <button type="submit" class="submit-btn" id="brief-submit-btn">Send agency request</button>
+              <button type="button" class="submit-btn" id="brief-submit-btn" data-i18n="contact.submit">Prepare brief</button>
+              <div id="brief-output" hidden>
+                <label for="draft">Your draft</label>
+                <textarea id="draft" rows="8" readonly></textarea>
+                <div class="draft-actions">
+                  <button type="button" class="copy-email-btn" id="copy-draft">Copy brief</button>
+                  <button type="button" class="copy-email-btn" id="download-draft">Download .txt</button>
+                </div>
+                <p id="draft-state" role="status"></p>
+              </div>
             </form>
-
-            <div id="brief-confirmation" class="brief-confirmation" hidden tabindex="-1">
-              <div class="brief-confirm-head">
-                <span class="brief-confirm-badge">&#10003; Saved</span>
-                <span class="brief-ref-id" id="brief-ref-id">#TF-2401</span>
-              </div>
-              <h3 class="brief-output-title">Agency brief recorded for hello@twoframe.studio</h3>
-              <p class="brief-output-note">
-                Your details are logged below. We reply to agency briefs within one business day, or you can send them directly from your email app.
-              </p>
-              <div class="brief-sent-meta" id="brief-sent-meta"></div>
-              <div class="brief-output-actions">
-                <button type="button" id="brief-reset-btn" class="brief-action-secondary">Send another request</button>
-                <a href="mailto:hello@twoframe.studio?subject=Agency%20project" id="brief-mailto-fallback" class="brief-fallback-link">Email hello@twoframe.studio directly &rarr;</a>
-              </div>
-            </div>
           </div>
         </div>
       </div>

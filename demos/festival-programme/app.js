@@ -68,13 +68,13 @@
     try {
       const params = new URLSearchParams(window.location.search);
       const urlPlan = params.get('plan');
+      const valid = ids => [...new Set(ids)].filter(id => state.sessions.some(s => s.id === id));
       if (urlPlan) {
-        state.planIds = urlPlan.split(',').filter(Boolean);
-        savePlan();
+        state.planIds = valid(urlPlan.split(','));
         return;
       }
       const saved = JSON.parse(localStorage.getItem(PLAN_KEY));
-      if (Array.isArray(saved)) state.planIds = saved;
+      if (Array.isArray(saved)) state.planIds = valid(saved);
     } catch {
       state.planIds = [];
     }
@@ -82,6 +82,9 @@
 
   function savePlan() {
     try {
+      const url = new URL(location.href);
+      url.searchParams.delete('plan');
+      history.replaceState(null, '', url);
       localStorage.setItem(PLAN_KEY, JSON.stringify(state.planIds));
     } catch {
       // Ignore storage errors
@@ -140,13 +143,6 @@
     if (!w || !h) return;
 
     ctx.clearRect(0, 0, w, h);
-
-    // Horizon sun glow
-    const sunGrad = ctx.createRadialGradient(w * 0.78, h * 0.34, 12, w * 0.78, h * 0.34, Math.min(w, h) * 0.32);
-    sunGrad.addColorStop(0, 'rgba(255, 77, 46, 0.42)');
-    sunGrad.addColorStop(1, 'rgba(8, 18, 23, 0)');
-    ctx.fillStyle = sunGrad;
-    ctx.fillRect(0, 0, w, h);
 
     const curves = [
       { yBase: h * 0.62, amp: 18, freq: 0.008, color: 'rgba(32, 201, 151, 0.35)', offset: 0 },
@@ -729,7 +725,7 @@
       await navigator.clipboard.writeText(url.toString());
       fb.textContent = 'Copied shareable timetable link with your saved sets.';
     } catch {
-      fb.textContent = `Share link ready (${state.planIds.length} sets encoded).`;
+      fb.textContent = `Copy this link: ${url.toString()}`;
     }
   });
 
@@ -741,9 +737,22 @@
       fb.textContent = 'Add sets to your plan before exporting an .ics calendar file.';
       return;
     }
-    const dateMap = { Fri: '20270618', Sat: '20270619', Sun: '20270620' };
-    const pad2 = (n) => String(n).padStart(2, '0');
-    const toICS = (day, min) => `${dateMap[day]}T${pad2(Math.floor(min / 60))}${pad2(min % 60)}00`;
+    // Brighton is on British Summer Time throughout this festival.
+    const stamp = date => date.toISOString().replace(/[-:]/g, '').slice(0,15) + 'Z';
+    const toICS = (day,min) => stamp(new Date(Date.UTC(2027,5,{Fri:18,Sat:19,Sun:20}[day],0,min-60)));
+    const now = stamp(new Date());
+    const escapeText = text => text.replace(/[\\,;]/g, c => '\\' + c).replace(/\r?\n/g,'\\n');
+    function fold(line) {
+      let result = '', bytes = 0;
+      const encoder = new TextEncoder();
+      for (const char of line) {
+        const size = encoder.encode(char).length;
+        if (bytes + size > 75) { result += '\r\n '; bytes = 1; }
+        result += char;
+        bytes += size;
+      }
+      return result;
+    }
 
     const lines = [
       'BEGIN:VCALENDAR',
@@ -754,18 +763,19 @@
     saved.forEach((s) => {
       lines.push(
         'BEGIN:VEVENT',
+        `DTSTAMP:${now}`,
         `UID:${s.id}@tideline27.uk`,
         `DTSTART:${toICS(s.day, s.startMin)}`,
         `DTEND:${toICS(s.day, s.endMin)}`,
-        `SUMMARY:${s.artist} (${s.stageName})`,
-        `LOCATION:${s.stageName}, Brighton Seafront`,
-        `DESCRIPTION:${s.genre} - ${s.blurb}`,
+        `SUMMARY:${escapeText(s.artist + " (" + s.stageName + ")")}`,
+        `LOCATION:${escapeText(s.stageName + ", Brighton Seafront")}`,
+        `DESCRIPTION:${escapeText(s.genre + " - " + s.blurb)}`,
         'END:VEVENT'
       );
     });
     lines.push('END:VCALENDAR');
 
-    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const blob = new Blob([lines.map(fold).join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'tideline-27-schedule.ics';
@@ -786,10 +796,11 @@
   });
 
   async function init() {
-    loadPlan();
+
     try {
       const res = await fetch('schedule.json');
       state.sessions = await res.json();
+      loadPlan();
     } catch {
       state.sessions = [];
     }

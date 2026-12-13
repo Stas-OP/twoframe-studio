@@ -1,5 +1,12 @@
 (() => {
   'use strict';
+  function saveText(name, text) {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  }
 
   // Hide floating Twoframe Studio return badge when rendered inside portfolio iframe
   const demoPill = document.getElementById('tf-demo-pill');
@@ -682,7 +689,7 @@
       msg.textContent = 'Add at least one coffee bag before running the demo checkout preview.';
       return;
     }
-    msg.textContent = 'Demo order logged (no card charged). Fresh bags dispatch on the next Monday/Thursday roast window.';
+    msg.textContent = 'Demo checkout complete. No order has been placed or payment taken.';
     state.cart = [];
     saveCart();
     renderBag();
@@ -690,6 +697,57 @@
 
   // Interactive Brew Ratio Calculator
   const doseSlider = document.getElementById('brew-dose-slider');
+  const toggle = document.getElementById('timer-toggle');
+  const clock = document.getElementById('timer-clock');
+  const done = document.getElementById('brew-done');
+  let remaining, deadline, timer;
+  function paintTime() {
+    const sec = Math.ceil(remaining / 1000);
+    clock.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  }
+  function resetClock() {
+    clearInterval(timer);
+    timer = null;
+    const [m, s] = BREW_RECIPES[state.brew.method].time.split(':').map(Number);
+    remaining = (m * 60 + s) * 1000;
+    done.textContent = '';
+    toggle.textContent = 'Start timer';
+    paintTime();
+  }
+  function tick() {
+    remaining = Math.max(0, deadline - Date.now());
+    paintTime();
+    if (!remaining) {
+      clearInterval(timer);
+      timer = null;
+      done.textContent = 'Time’s up. Your brew is ready.';
+      toggle.textContent = 'Brew again';
+    }
+  }
+  toggle.addEventListener('click', () => {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+      tick();
+      if (remaining) toggle.textContent = 'Resume';
+    } else {
+      if (!remaining) resetClock();
+      deadline = Date.now() + remaining;
+      toggle.textContent = 'Pause';
+      timer = setInterval(tick, 200);
+    }
+  });
+  document.getElementById('timer-reset').onclick = resetClock;
+  document.getElementById('save-recipe').onclick = () => {
+    const spec = BREW_RECIPES[state.brew.method];
+    const {method, strength, dose} = state.brew;
+    const ratio = spec.ratios[strength];
+    const lines = ['SUNROOM / ' + method.toUpperCase(), strength + ' · 1:' + ratio,
+      dose + 'g coffee · ' + spec.temp + ' · ' + spec.cue + ' · ' + spec.time,
+      ...spec.steps(dose, Math.round(dose * ratio))];
+    saveText('sunroom-recipe.txt', lines.join(String.fromCharCode(10)));
+  };
+  resetClock();
   function updateBrewCalculator() {
     const spec = BREW_RECIPES[state.brew.method];
     const ratio = spec.ratios[state.brew.strength];
@@ -714,6 +772,7 @@
   document.querySelectorAll('[data-method]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.brew.method = btn.dataset.method;
+      resetClock();
       document.querySelectorAll('[data-method]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       updateBrewCalculator();
     });
@@ -835,7 +894,7 @@
       status.textContent = 'Enter a valid email address.';
       return;
     }
-    status.textContent = 'Subscribed to Thursdays harvest dispatch (demo).';
+    status.textContent = 'Newsletter preview only. No subscription created.';
     e.target.reset();
   });
 

@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
   <title>MONO-02 | Kinetik Audio Milled Analog Desktop Synthesizer</title>
   <meta name="description" content="MONO-02 by Kinetik Audio. Dual-oscillator analog desktop voice milled from 6061-T6 aluminum with interactive Web Audio sequencer and hardware configurator.">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=27">
+  <script src="app.js?v=27" defer></script>
 </head>
 <body>
   <div class="tf-preview-strip" id="tf-demo-pill">
@@ -57,10 +58,10 @@
     <!-- 01. Centered Architectural Hardware Pedestal -->
     <section id="overview" class="hero-monograph">
       <div class="container hero-centered">
-        <p class="batch-stamp">KINETIK AUDIO &middot; BATCH 02 RESERVATIONS OPEN &middot; 6061-T6 ALUMINUM</p>
+        <div class="instrument-intro"><p class="batch-stamp">KINETIK AUDIO &middot; BATCH 02 RESERVATIONS OPEN &middot; 6061-T6 ALUMINUM</p>
         <h1 id="main-heading" tabindex="-1">MONO-02</h1>
         <p class="hero-standfirst">
-          Dual-oscillator desktop analog voice milled from solid aluminum. Audition the live Web Audio engine below.
+          A desktop synth in machined aluminium. Play a bassline, shape the filter and save your own patch.
         </p>
 
         <div class="hero-cta-pair">
@@ -68,7 +69,7 @@
           <a href="#configure" class="btn-outline-graphite">Configure Unit &middot; $349</a>
         </div>
 
-        <div class="cad-pedestal">
+        </div><div class="cad-pedestal">
           <div class="cad-dims-strip">
             <span>214 MM W</span>
             <span>132 MM D</span>
@@ -147,6 +148,9 @@
                 <button type="button" class="btn-play-seq" id="seq-play-btn" aria-pressed="false">Play Sequence</button>
                 <span class="bpm-readout" id="bpm-readout">116 BPM</span>
               </div>
+              <div class="memory"><button type="button" id="save-sound">Save patch</button>
+              <button type="button" id="load-sound">Recall</button></div>
+              <small id="memory-note" role="status"></small>
               <label for="bpm-slider" class="visually-hidden">Sequencer tempo BPM</label>
               <input id="bpm-slider" type="range" min="75" max="160" value="116">
             </div>
@@ -165,7 +169,7 @@
                 <label for="cutoff-slider" class="fp-label">FILTER CUTOFF</label>
                 <span class="mono-val" id="cutoff-val">1,450 Hz</span>
               </div>
-              <input id="cutoff-slider" type="range" min="180" max="4800" step="20" value="1450">
+              <input id="cutoff-slider" type="range" min="180" max="4800" step="10" value="1450">
             </div>
 
             <div class="ctrl-module">

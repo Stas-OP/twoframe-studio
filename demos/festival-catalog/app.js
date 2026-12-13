@@ -1,5 +1,12 @@
 (() => {
   'use strict';
+  function saveText(name, text) {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+    link.download = name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  }
 
   const demoPill = document.getElementById('tf-demo-pill');
   if (demoPill && window.self !== window.top) {
@@ -385,7 +392,7 @@
       html += '</div>';
     }
     if (hall2.length) {
-      html += `<div><h3 class="route-group-title">Stop 2 · Hall 2 Foundry (${hall2.length})</h3>`;
+      html += `<div><h3 class="route-group-title">Stop ${hall1.length ? 2 : 1} · Hall 2 Foundry (${hall2.length})</h3>`;
       html += hall2.map((item) => `
         <div class="route-stop-card">
           <div>
@@ -576,7 +583,7 @@
     renderAll();
   });
 
-  document.getElementById('copy-route-btn').addEventListener('click', async () => {
+  for (const id of ['copy-route-btn','download-route']) document.getElementById(id).addEventListener('click', async () => {
     const status = document.getElementById('route-copy-status');
     const items = state.routeIds
       .map((id) => state.exhibitors.find((x) => x.id === id))
@@ -588,10 +595,15 @@
     }
     const text = "NORTHPRINT '27 WALKING ROUTE\n" + items.map((x) => `${x.booth} (${x.hall}) — ${x.name}`).join('\n');
     try {
+      if (id === 'download-route') {
+        saveText('northprint-route.txt', text);
+        status.textContent = 'Route prepared for offline use.';
+        return;
+      }
       await navigator.clipboard.writeText(text);
       status.textContent = 'Copied walking route to clipboard.';
     } catch {
-      status.textContent = `Prepared ${items.length} stops in Hall sequence.`;
+      status.textContent = `Copy unavailable. Use Download .txt instead.`;
     }
   });
 
@@ -609,6 +621,7 @@
     try {
       const res = await fetch('exhibitors.json');
       state.exhibitors = await res.json();
+      state.routeIds = [...new Set(state.routeIds)].filter(id => state.exhibitors.some(x => x.id === id));
     } catch {
       state.exhibitors = [];
     }

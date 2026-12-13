@@ -274,7 +274,8 @@
     const stepMs = Math.round((60 / synthState.bpm / 2) * 1000);
     const tick = () => {
       const step = synthState.steps[synthState.stepIdx];
-      renderSteps();
+      document.querySelectorAll('#steps-grid .step-cell').forEach((cell, i) =>
+        cell.classList.toggle('is-playing', i === synthState.stepIdx));
       if (step && step.on) triggerVoice(step.note, Math.min(0.28, (stepMs / 1000) * 0.85));
       synthState.stepIdx = (synthState.stepIdx + 1) % 8;
     };
@@ -375,10 +376,42 @@
   });
 
   document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector('dialog[open]')) return;
     if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
     const mapped = KEYBOARD_KEYS.find((k) => k.key === e.key.toLowerCase());
     if (mapped) hitKeyboardKey(mapped.note);
   });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && synthState.playing) stopSequence();
+  });
+  const patchKey = 'mono02.user.v1';
+  const notice = document.getElementById('memory-note');
+  document.getElementById('save-sound').onclick = () => {
+    const { bpm, wave, cutoff, res, delayMix, steps } = synthState;
+    try {
+      localStorage.setItem(patchKey, JSON.stringify({bpm, wave, cutoff, res, delayMix, steps}));
+      notice.textContent = 'Patch saved on this device.';
+    } catch { notice.textContent = 'Browser storage unavailable.'; }
+  };
+  document.getElementById('load-sound').onclick = () => {
+    try {
+      const p = JSON.parse(localStorage.getItem(patchKey));
+      if (!p) { notice.textContent = 'Save a patch first.'; return; }
+      const {bpm, wave, cutoff, res, delayMix, steps} = p;
+      if (![bpm,cutoff,res,delayMix].every(Number.isFinite) || bpm<75 || bpm>160 ||
+          cutoff<180 || cutoff>4800 || res<0.5 || res>14 || delayMix<0 || delayMix>0.65 ||
+          !Array.from(document.querySelectorAll('[data-wave]')).some(b => b.dataset.wave === wave) ||
+          !Array.isArray(steps) || steps.length!==8 || !steps.every(v =>
+           typeof v.on==='boolean' && NOTES.some(n => n.name===v.note))) throw Error();
+      stopSequence();
+      Object.assign(synthState, {bpm, wave, cutoff, res, delayMix, steps});
+      document.querySelectorAll('[data-patch]').forEach(b=>b.setAttribute('aria-pressed','false'));
+      syncSynthControlsUI();
+      renderSteps();
+      notice.textContent = 'Patch restored. Press Play to listen.';
+    } catch { notice.textContent = 'Unable to load patch. Save a new one.'; }
+  };
 
   // Configurator & Native Reservation Modal
   function updateConfigurator() {

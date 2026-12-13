@@ -681,3 +681,32 @@ dialog::backdrop { background: rgba(8, 18, 23, 0.66); backdrop-filter: blur(3px)
   html { scroll-behavior: auto; }
   * { transition-duration: 0.01ms !important; }
 }
+
+#plan-feedback { overflow-wrap:anywhere;user-select:text; }
+
+[hidden] {display:none!important}
+:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0.01ms!important;animation-iteration-count:1!important}
+}
+
+/* Brighton dusk */
+.poster-hero {background:#081524 url('poster.svg') center right/cover no-repeat;min-height:clamp(34rem,48vw,48rem)}
+.poster-hero-scrim {background:linear-gradient(90deg,#041018de 0%,#0410188f 44%,transparent 68%)}
+.poster-hero-inner {padding-block:clamp(3rem,6vw,7rem)}
+.hero-giant-title span {font-size:clamp(4.3rem,10vw,10rem);letter-spacing:-.03em}
+.hero-giant-title em {font-size:clamp(1.8rem,3.8vw,3.8rem);line-height:1.06;color:#ff7758}
+.hero-standfirst {color:#fff;font-size:clamp(1rem,1.35vw,1.25rem);max-width:47ch;line-height:1.55}
+.hero-ticker {font-size:.9rem;color:#6af4cd}
+.btn-coral {background:#ff7758;color:#081217}
+.day-glance-card {border-top:4px solid var(--coral)}
+.day-glance-card:nth-child(2) {border-top-color:var(--seafoam)}
+.day-glance-card:nth-child(3) {border-top-color:var(--sky)}
+@media(max-width:760px) {
+ .poster-hero {background-size:auto 100%;background-position:76% top;min-height:0}
+ .poster-hero-scrim {background:linear-gradient(0deg,#041018f5 0%,#041018c9 60%,transparent 98%)}
+ .poster-hero-inner {padding-block:10rem 2.25rem}
+ .hero-giant-title span {font-size:clamp(3.2rem,15.2vw,6.5rem)}
+ .hero-cta-cluster>* {flex:1 1 9rem}
+ .hero-ticker {font-size:.8rem}
+}

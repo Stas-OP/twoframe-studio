@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
   <title>Northprint '27 | Manchester Art Book, Print &amp; Risograph Fair</title>
   <meta name="description" content="Official exhibitor directory, interactive architectural hall floorplan, live riso demo schedule, and personal walking route for Northprint '27 at Mayfield Depot, Manchester.">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=27">
+  <script src="app.js?v=27" defer></script>
 </head>
 <body>
   <div class="tf-preview-strip" id="tf-demo-pill">
@@ -367,6 +368,7 @@
 
       <div class="route-foot">
         <button type="button" class="btn-rail-outline" id="copy-route-btn">Copy route list</button>
+        <button type="button" class="btn-rail-outline" id="download-route">Download .txt</button>
         <button type="button" class="rail-reset-btn" id="clear-route-btn">Clear route</button>
         <p id="route-copy-status" class="route-status" role="status" aria-live="polite"></p>
       </div>

@@ -20,10 +20,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=16">
-  <link rel="stylesheet" href="../services.css?v=4">
-  <script src="../i18n.js?v=9" defer></script>
-  <script src="../app.js?v=13" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=27">
+  <link rel="stylesheet" href="../services.css?v=27">
+  <script src="../i18n.js?v=27" defer></script>
+  <script src="../app.js?v=27" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
@@ -287,31 +287,20 @@
           <div class="contact-info">
             <h2 id="contact-title">Tell us about your event.</h2>
             <p class="contact-copy">
-              Share the date, what visitors need to find, and any schedule or venue map you already have. We confirm a fixed USD quote within one business day.
+              Include the date, number of sessions or exhibitors and how often the data changes. We can agree on the scope entirely by email.
             </p>
 
             <div class="direct-email-block">
-              <span class="direct-email-label">Direct email</span>
-              <div class="direct-email-row">
-                <a href="mailto:hello@twoframe.studio?subject=Event%20guide%20enquiry" class="direct-email-link">hello@twoframe.studio</a>
-                <button type="button" class="copy-email-btn" id="copy-email-btn">Copy email</button>
-              </div>
+              <strong>Stan &amp; Victor · Written collaboration</strong>
+              <p class="contact-copy" data-i18n="draft.notice">Draft only. Nothing is sent. Paste the brief into your conversation with us.</p>
             </div>
           </div>
 
           <div class="contact-form-wrap">
-            <form id="brief-form" class="brief-form" data-inquiry-form data-form-context="event" novalidate>
-              <div class="field-row">
-                <label for="client-name">Your name</label>
-                <input id="client-name" name="name" type="text" autocomplete="name" required>
-                <span class="field-error" id="error-name" hidden></span>
-              </div>
+            <form id="brief-form" class="brief-form" onsubmit="return false" data-inquiry-form data-form-context="event" novalidate>
 
-              <div class="field-row">
-                <label for="client-email">Work email</label>
-                <input id="client-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required>
-                <span class="field-error" id="error-email" hidden></span>
-              </div>
+
+
 
               <fieldset class="choice-fieldset">
                 <legend class="choice-legend">Package or scope</legend>
@@ -347,24 +336,17 @@
                 <span class="field-error" id="error-notes" hidden></span>
               </div>
 
-              <button type="submit" class="submit-btn" id="brief-submit-btn">Send event request</button>
+              <button type="button" class="submit-btn" id="brief-submit-btn" data-i18n="contact.submit">Prepare brief</button>
+              <div id="brief-output" hidden>
+                <label for="draft">Your draft</label>
+                <textarea id="draft" rows="8" readonly></textarea>
+                <div class="draft-actions">
+                  <button type="button" class="copy-email-btn" id="copy-draft">Copy brief</button>
+                  <button type="button" class="copy-email-btn" id="download-draft">Download .txt</button>
+                </div>
+                <p id="draft-state" role="status"></p>
+              </div>
             </form>
-
-            <div id="brief-confirmation" class="brief-confirmation" hidden tabindex="-1">
-              <div class="brief-confirm-head">
-                <span class="brief-confirm-badge">&#10003; Saved</span>
-                <span class="brief-ref-id" id="brief-ref-id">#TF-2401</span>
-              </div>
-              <h3 class="brief-output-title">Event inquiry recorded for hello@twoframe.studio</h3>
-              <p class="brief-output-note">
-                Your details are logged below. We reply within one business day, or you can send them directly from your email app.
-              </p>
-              <div class="brief-sent-meta" id="brief-sent-meta"></div>
-              <div class="brief-output-actions">
-                <button type="button" id="brief-reset-btn" class="brief-action-secondary">Send another request</button>
-                <a href="mailto:hello@twoframe.studio?subject=Event%20guide%20enquiry" id="brief-mailto-fallback" class="brief-fallback-link">Email hello@twoframe.studio directly &rarr;</a>
-              </div>
-            </div>
           </div>
         </div>
       </div>

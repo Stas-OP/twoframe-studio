@@ -246,12 +246,12 @@
     featuredWorkGrid.innerHTML = itemsToShow.map((item) => `
       <article class="featured-work-card${item.openDirectly ? ' direct-open-card' : ''}">
         ${item.previewImage ? `
-          <figure class="featured-work-media">
+          <figure class="featured-work-media"><a href="${item.path}" aria-label="Open ${item.title}" target="_blank" rel="noopener">
             <img src="${item.previewImage}" alt="${item.previewAlt || item.title + ' preview'}" width="1280" height="800" loading="lazy">
-          </figure>
+          </a></figure>
         ` : ''}
         <div class="featured-work-body">
-          <div class="featured-work-meta">
+          <div class="featured-work-meta"><span class="case-index">${item.index} / 04</span>
             <span class="work-badge">${item.categoryLabel}</span>
           </div>
           <h3 class="featured-work-title">${item.title}</h3>
@@ -520,12 +520,8 @@
       }
       announce(scope ? `Selected ${scope}` : 'Package selected');
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-      const nameInput = document.getElementById('client-name');
-      if (nameInput && !nameInput.value.trim()) {
-        nameInput.focus({ preventScroll: true });
-      } else {
-        clientScopeInput?.focus({ preventScroll: true });
-      }
+      clientScopeInput?.dispatchEvent(new Event('input',{bubbles:true}));
+      clientScopeInput?.focus({preventScroll:true});
     });
   });
 
@@ -620,6 +616,7 @@
       }
 
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      clientScopeInput?.dispatchEvent(new Event('input',{bubbles:true}));
       clientScopeInput?.focus();
     });
   }
@@ -659,261 +656,79 @@
     });
   });
 
-  /* -------------------------------------------------------------------------
-   * Contact Section: Direct Automatic Request Dispatch to Studio Inbox
-   * ----------------------------------------------------------------------- */
-  // Configure a live form relay URL (e.g. Formspree / FormSubmit AJAX endpoint) when deploying:
-  const STUDIO_FORM_ENDPOINT = '';
-
-  const copyEmailBtn = document.getElementById('copy-email-btn');
-  if (copyEmailBtn) {
-    const defaultCopyLabel = copyEmailBtn.textContent.trim() || 'Copy email';
-    copyEmailBtn.addEventListener('click', async () => {
+  // Client-side brief builder. No submission endpoint or persistent storage.
+  const brief = document.getElementById('brief-form');
+  if (brief) {
+    const draft = document.getElementById('draft');
+    const output = document.getElementById('brief-output');
+    const status = document.getElementById('draft-state');
+    const notes = document.getElementById('client-notes');
+    const invalidate = () => { output.hidden = true; status.textContent = ''; };
+    brief.addEventListener('input', invalidate);
+    brief.addEventListener('submit', event => event.preventDefault());
+    document.getElementById('brief-submit-btn').addEventListener('click', () => {
+      notes.setCustomValidity(notes.value.trim().length < 10 ? t('contact.errNotes') : '');
+      if (!brief.reportValidity()) return;
+      const fields = new FormData(brief);
+      draft.value = ['Twoframe Studio / ' + fields.get('type'), fields.get('scope').trim(), notes.value.trim()]
+        .filter(Boolean).join('\n\n');
+      output.hidden = false;
+      status.textContent = t('draft.notice');
+      draft.focus();
+    });
+    notes.addEventListener('input', () => notes.setCustomValidity(''));
+    document.getElementById('copy-draft').addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText('hello@twoframe.studio');
-        copyEmailBtn.textContent = copyEmailBtn.dataset.i18n ? t('contact.copiedEmail') : 'Copied!';
-        announce('Email copied to clipboard');
-        setTimeout(() => {
-          copyEmailBtn.textContent = copyEmailBtn.dataset.i18n ? t('contact.copyEmail') : defaultCopyLabel;
-        }, 2000);
+        await navigator.clipboard.writeText(draft.value);
+        status.textContent = 'Copied. Paste into your email or chat.';
       } catch {
-        announce('Email address is hello@twoframe.studio');
+        draft.focus();
+        draft.select();
+        status.textContent = 'Text selected. Use your device’s Copy command.';
       }
+    });
+    document.getElementById('download-draft').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([draft.value], {type:'text/plain;charset=utf-8'}));
+      link.download = 'twoframe-brief.txt';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 5000);
     });
   }
 
-  const briefForm = document.querySelector('[data-inquiry-form]') || document.getElementById('brief-form');
-  const briefSubmitBtn = document.getElementById('brief-submit-btn');
-  const briefConfirmation = document.getElementById('brief-confirmation');
-  const briefRefId = document.getElementById('brief-ref-id');
-  const briefSentMeta = document.getElementById('brief-sent-meta');
-  const briefResetBtn = document.getElementById('brief-reset-btn');
-  const briefMailtoFallback = document.getElementById('brief-mailto-fallback');
-
-  function setFieldError(inputEl, errorEl, message) {
-    if (!inputEl || !errorEl) return;
-    const descTokens = (inputEl.getAttribute('aria-describedby') || '')
-      .split(/\s+/)
-      .filter(Boolean)
-      .filter((id) => id !== errorEl.id);
-
-    if (message) {
-      inputEl.setAttribute('aria-invalid', 'true');
-      descTokens.push(errorEl.id);
-      inputEl.setAttribute('aria-describedby', descTokens.join(' '));
-      errorEl.textContent = message;
-      errorEl.hidden = false;
-    } else {
-      inputEl.removeAttribute('aria-invalid');
-      if (descTokens.length > 0) {
-        inputEl.setAttribute('aria-describedby', descTokens.join(' '));
-      } else {
-        inputEl.removeAttribute('aria-describedby');
-      }
-      errorEl.textContent = '';
-      errorEl.hidden = true;
+  // The film is opt-in. The gallery remains a direct link without JavaScript.
+  const film = document.getElementById('studio-trailer');
+  if (film) {
+    const slides = [
+      ['product-promo','MONO-02','assets/mono-hero.jpg'],
+      ['coffee-brand','Sunroom','assets/sunroom-hero.jpg'],
+      ['festival-catalog','Northprint','assets/expo-hall.jpg'],
+      ['festival-programme','Tideline','poster.svg']
+    ];
+    const link = document.getElementById('feature-link');
+    const photo = document.getElementById('feature-photo');
+    const toggleFilm = document.getElementById('reel-mode');
+    let active = 0;
+    function setFilmMode(show) {
+      film.hidden = !show;
+      link.hidden = show;
+      toggleFilm.textContent = show ? '← Projects' : '▶ Studio film';
+      if (show) film.play().catch(() => {});
+      else film.pause();
     }
-  }
-
-  if (briefForm) {
-    const nameInput = document.getElementById('client-name');
-    const emailInput = document.getElementById('client-email');
-    const typeInput = document.getElementById('client-type');
-    const scopeInput = document.getElementById('client-scope');
-    const notesInput = document.getElementById('client-notes');
-
-    const nameErr = document.getElementById('error-name');
-    const emailErr = document.getElementById('error-email');
-    const notesErr = document.getElementById('error-notes');
-
-    const defaultSubmitLabel = briefSubmitBtn?.textContent.trim() || t('contact.submit');
-    const formContext = briefForm.dataset.formContext || 'studio';
-    const touchedFields = new WeakSet();
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    function validateName() {
-      if (!nameInput) return true;
-      const val = nameInput.value.trim();
-      if (!val) {
-        setFieldError(nameInput, nameErr, nameInput.closest('[data-form-context]') ? 'Please enter your name.' : t('contact.errName'));
-        return false;
-      }
-      setFieldError(nameInput, nameErr, '');
-      return true;
-    }
-
-    function validateEmail() {
-      if (!emailInput) return true;
-      const val = emailInput.value.trim();
-      if (!val || !emailPattern.test(val)) {
-        setFieldError(emailInput, emailErr, emailInput.closest('[data-form-context]') ? 'Please enter a valid work email.' : t('contact.errEmail'));
-        return false;
-      }
-      setFieldError(emailInput, emailErr, '');
-      return true;
-    }
-
-    function validateNotes() {
-      if (!notesInput) return true;
-      const val = notesInput.value.trim();
-      const minLen = Number(notesInput.getAttribute('minlength')) || 1;
-      if (!val) {
-        setFieldError(notesInput, notesErr, notesInput.closest('[data-form-context]') ? 'Please share a few details about your project.' : t('contact.errNotes'));
-        return false;
-      }
-      if (val.length < minLen) {
-        setFieldError(notesInput, notesErr, `Please enter at least ${minLen} characters so we have enough context.`);
-        return false;
-      }
-      setFieldError(notesInput, notesErr, '');
-      return true;
-    }
-
-    [
-      { input: nameInput, error: nameErr, validate: validateName },
-      { input: emailInput, error: emailErr, validate: validateEmail },
-      { input: notesInput, error: notesErr, validate: validateNotes }
-    ].forEach(({ input, error, validate }) => {
-      if (!input) return;
-      input.addEventListener('input', () => {
-        touchedFields.add(input);
-        if (input.getAttribute('aria-invalid') === 'true') {
-          setFieldError(input, error, '');
-        }
-      });
-      input.addEventListener('blur', () => {
-        if (touchedFields.has(input)) {
-          validate();
-        }
-      });
-    });
-
-    function getSelectedTypeLabel() {
-      const checkedRadio = briefForm.querySelector('input[type="radio"][name="type"]:checked');
-      if (checkedRadio) return checkedRadio.value;
-      if (typeInput) {
-        return typeInput.options[typeInput.selectedIndex]?.text || typeInput.value;
-      }
-      return formContext;
-    }
-
-    briefForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const nameOk = validateName();
-      const emailOk = validateEmail();
-      const notesOk = validateNotes();
-
-      const firstInvalid = (!nameOk && nameInput) || (!emailOk && emailInput) || (!notesOk && notesInput) || null;
-      if (firstInvalid) {
-        firstInvalid.focus();
-        announce('Please fix the highlighted fields.');
-        return;
-      }
-
-      const nameVal = nameInput.value.trim();
-      const emailVal = emailInput.value.trim();
-      const notesVal = notesInput.value.trim();
-      const scopeVal = scopeInput?.value.trim() || 'Custom brief';
-      const typeVal = getSelectedTypeLabel();
-      const refCode = `#TF-${1000 + Math.floor(Math.random() * 9000)}`;
-
-      if (briefSubmitBtn) {
-        briefSubmitBtn.disabled = true;
-        briefSubmitBtn.textContent = briefSubmitBtn.dataset.i18n ? t('contact.sending') : 'Sending...';
-      }
-
-      const payload = {
-        ref: refCode,
-        context: formContext,
-        name: nameVal,
-        email: emailVal,
-        organization: typeVal,
-        scope: scopeVal,
-        details: notesVal,
-        lang: langSelect ? currentLang : 'en',
-        submittedAt: new Date().toISOString()
+    toggleFilm.onclick = () => setFilmMode(film.hidden);
+    film.onended = () => setFilmMode(false);
+    document.querySelectorAll('[data-shift]').forEach(button => {
+      button.onclick = () => {
+        if (!film.hidden) setFilmMode(false);
+        active = (active + Number(button.dataset.shift) + slides.length) % slides.length;
+        const [slug, title, src] = slides[active];
+        link.href = 'demos/' + slug + '/';
+        photo.src = link.href + src;
+        photo.alt = title + ' concept';
+        document.getElementById('feature-brand').textContent = title;
+        document.getElementById('feature-index').textContent = '0' + (active + 1) + ' / 04';
       };
-
-      try {
-        if (STUDIO_FORM_ENDPOINT) {
-          await fetch(STUDIO_FORM_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } else {
-          const log = JSON.parse(localStorage.getItem('twoframe_submitted_briefs') || '[]');
-          log.push(payload);
-          localStorage.setItem('twoframe_submitted_briefs', JSON.stringify(log));
-        }
-      } catch {
-        // Proceed gracefully to confirmation feedback
-      }
-
-      if (briefRefId) briefRefId.textContent = refCode;
-      if (briefSentMeta) {
-        briefSentMeta.textContent = `${nameVal} (${emailVal})\n${typeVal} · ${scopeVal}`;
-      }
-      if (briefMailtoFallback) {
-        const mailSubject = encodeURIComponent(`${refCode} ${typeVal} — ${scopeVal}`);
-        const mailBody = encodeURIComponent(`Name: ${nameVal}\nEmail: ${emailVal}\nType: ${typeVal}\nScope: ${scopeVal}\n\n${notesVal}`);
-        briefMailtoFallback.href = `mailto:hello@twoframe.studio?subject=${mailSubject}&body=${mailBody}`;
-      }
-
-      briefForm.reset();
-      [nameInput, emailInput, notesInput].forEach((el) => {
-        if (el) touchedFields.delete(el);
-      });
-      setFieldError(nameInput, nameErr, '');
-      setFieldError(emailInput, emailErr, '');
-      setFieldError(notesInput, notesErr, '');
-
-      briefForm.hidden = true;
-      if (briefConfirmation) {
-        briefConfirmation.hidden = false;
-        briefConfirmation.focus();
-      }
-      if (briefSubmitBtn) {
-        briefSubmitBtn.disabled = false;
-        briefSubmitBtn.textContent = briefSubmitBtn.dataset.i18n ? t('contact.submit') : defaultSubmitLabel;
-      }
-      announce(briefConfirmation?.querySelector('.brief-output-title')?.textContent || t('contact.confirmTitle'));
-    });
-  }
-
-  if (briefResetBtn && briefForm && briefConfirmation) {
-    briefResetBtn.addEventListener('click', () => {
-      briefConfirmation.hidden = true;
-      briefForm.hidden = false;
-      document.getElementById('client-name')?.focus();
-    });
-  }
-
-  // Compact Hero Studio Reel Play/Pause Control (respects prefers-reduced-motion)
-  const reelVideo = document.getElementById('studio-trailer');
-  const reelToggle = document.getElementById('hero-reel-toggle');
-  if (reelVideo && reelToggle) {
-    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      reelVideo.pause();
-      reelToggle.textContent = 'Play';
-      reelToggle.setAttribute('aria-pressed', 'true');
-      reelToggle.setAttribute('aria-label', 'Play studio reel');
-    }
-
-    reelToggle.addEventListener('click', () => {
-      if (reelVideo.paused) {
-        reelVideo.play().catch(() => {});
-        reelToggle.textContent = 'Pause';
-        reelToggle.setAttribute('aria-pressed', 'false');
-        reelToggle.setAttribute('aria-label', 'Pause studio reel');
-      } else {
-        reelVideo.pause();
-        reelToggle.textContent = 'Play';
-        reelToggle.setAttribute('aria-pressed', 'true');
-        reelToggle.setAttribute('aria-label', 'Play studio reel');
-      }
     });
   }
 

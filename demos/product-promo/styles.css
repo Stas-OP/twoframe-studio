@@ -452,3 +452,39 @@ dialog::backdrop { background: rgba(22, 23, 26, 0.65); backdrop-filter: blur(3px
   html { scroll-behavior: auto; }
   * { transition-duration: 0.01ms !important; }
 }
+
+.memory {display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.memory button {font:inherit;font-size:.875rem;flex:1;min-height:44px;color:inherit;border:1px solid currentColor;border-radius:3px;background:transparent;cursor:pointer}
+#memory-note {display:block;font-size:.875rem}
+
+[hidden] {display:none!important}
+:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0.01ms!important;animation-iteration-count:1!important}
+}
+
+/* Hardware plate and signal orange */
+:root {--terracotta:#b83a12}
+.hero-monograph {background:linear-gradient(128deg,#f6f7f8,#d9dde1);padding-block:clamp(2.2rem,6vw,6rem)}
+.instrument-intro {min-width:0}
+.batch-stamp {letter-spacing:.06em;line-height:1.55;font-size:.825rem}
+.hero-centered h1 {margin-block:1.1rem;letter-spacing:-.068em}
+.hero-standfirst {margin-inline:auto;text-wrap:balance}
+.cad-pedestal {border-radius:5px;box-shadow:0 24px 44px -12px #24272c3a,0 1px 2px #1113}
+.cad-dims-strip {background:var(--graphite);color:#e6e9ed}
+.cad-dims-strip span {font-size:clamp(.65rem,1vw,.875rem)}
+.faceplate-chassis {border-top:2px solid #878a90;box-shadow:inset 0 0 0 1px #ffffff19,0 25px 48px #0005}
+.memory button:hover,.memory button:focus-visible {color:var(--emerald)}
+.step-cell.is-playing {outline:2px solid var(--emerald);outline-offset:1px}
+@media(min-width:1050px) {
+ .hero-centered {grid-template-columns:37% minmax(0,1fr);gap:4%;align-items:center;text-align:left}
+ .hero-centered h1 {font-size:clamp(4rem,7.3vw,6.6rem)}
+ .hero-standfirst {text-wrap:pretty;margin-left:0;max-width:35ch;font-size:1.15rem}
+ .hero-cta-pair {justify-content:flex-start;margin-bottom:0}
+ .batch-stamp::before {content:"";display:block;width:6rem;height:1.5rem;background:repeating-linear-gradient(105deg,transparent 0 4px,var(--terracotta) 4px 7px);margin-bottom:1.5rem}
+}
+@media(max-width:580px) {
+ .hero-cta-pair>* {flex:1 1 11rem}
+ .cad-dims-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .batch-stamp {max-width:36ch;margin-inline:auto}
+}

@@ -635,3 +635,34 @@ dialog::backdrop { background: rgba(17, 17, 17, 0.58); backdrop-filter: blur(2px
   .booth-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .courtyard-spine { grid-template-columns: minmax(0, 1fr); }
 }
+
+.route-foot {flex-wrap:wrap}
+.route-foot button {min-height:44px}
+
+[hidden] {display:none!important}
+:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0.01ms!important;animation-iteration-count:1!important}
+}
+
+/* Print index */
+.context-strip img {height:clamp(215px,18vw,290px);opacity:.66}
+.context-overlay {background:linear-gradient(90deg,#0f0d0bea,transparent 110%),linear-gradient(0deg,#111b,transparent);padding:clamp(1rem,2.3vw,2.5rem)}
+.context-caption h1 {font:400 clamp(2.4rem,4.6vw,5.25rem)/1 var(--font-serif);letter-spacing:-.035em;color:var(--lime)}
+.context-caption p {font-size:.95rem;max-width:60ch;color:var(--white);margin-top:.55rem}
+.specimen-card {border:1px solid #bcb8ae;border-radius:2px;transition:box-shadow .22s ease,transform .22s ease}
+.specimen-body {padding:1.1rem}
+.specimen-title-btn {letter-spacing:-.04em;font-size:clamp(1.3rem,1.8vw,1.75rem);line-height:1.15}
+.specimen-foot {border-top:1px dashed #bcb8ae;padding-top:.9rem}
+.rail-wordmark em {color:#b62919}
+.rail-nav-btn,.btn-spec-dossier,.btn-spec-route {min-height:40px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .specimen-card:hover {transform:translateY(-3px);box-shadow:4px 5px 0 var(--ink)}
+}
+@media(max-width:650px) {
+ .context-strip {display:grid}
+ .context-strip img {position:absolute;inset:0;height:100%}
+ .context-overlay {position:relative;gap:1.25rem;padding:1.25rem}
+ .context-caption h1 {font-size:clamp(2.25rem,10vw,3rem)}
+ .context-status-bar {gap:.6rem}
+}
