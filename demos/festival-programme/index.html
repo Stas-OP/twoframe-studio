@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tideline '27 | Coastal Music, Cinema &amp; Talks Festival Companion</title>
+  <meta name="description" content="Multi-view festival web guide for Tideline '27 on Brighton Seafront: interactive poster lineup, Clashfinder timetable, automatic clash resolver, seafront venue map, and .ics calendar export.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="tf-preview-strip" id="tf-demo-pill">
+    <span>Twoframe Studio &middot; Concept Demo</span>
+    <a href="../../portfolio.html">&larr; Back to Portfolio</a>
+  </div>
+  <a href="#app-main" class="skip-link visually-hidden">Skip to festival guide</a>
+
+  <!-- Desktop Sticky App Header -->
+  <header class="app-topbar">
+    <div class="container app-topbar-inner">
+      <a href="#home" class="brand-lockup" data-nav-view="home">
+        <span class="brand-title">TIDELINE '27</span>
+        <span class="brand-sub">18–20 JUN &middot; BRIGHTON</span>
+      </a>
+
+      <nav class="app-nav-tabs" aria-label="Festival sections">
+        <button type="button" class="nav-view-btn" data-nav-view="home" aria-pressed="true">Overview</button>
+        <button type="button" class="nav-view-btn" data-nav-view="lineup" aria-pressed="false">Lineup</button>
+        <button type="button" class="nav-view-btn" data-nav-view="timetable" aria-pressed="false">Timetable</button>
+        <button type="button" class="nav-view-btn" data-nav-view="map" aria-pressed="false">Map &amp; Stages</button>
+        <button type="button" class="nav-view-btn" data-nav-view="info" aria-pressed="false">Info &amp; Sponsors</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button type="button" class="plan-btn" id="open-plan-btn" aria-haspopup="dialog">
+          <span class="clash-indicator" id="topbar-clash-dot" hidden aria-hidden="true"></span>
+          <span>My Plan</span>
+          <span class="plan-badge" id="topbar-plan-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" tabindex="-1">
+    <!-- VIEW 1: OVERVIEW & INTERACTIVE POSTER -->
+    <section id="view-home" class="app-view" aria-label="Festival overview">
+      <div class="poster-hero">
+        <canvas id="tide-canvas" class="tide-canvas" aria-hidden="true"></canvas>
+        <div class="poster-hero-scrim" aria-hidden="true"></div>
+
+        <div class="container poster-hero-inner">
+          <p class="hero-ticker">18–20 JUN 2027 &middot; 4 STAGES &middot; 27 SESSIONS &middot; NO APP INSTALL REQUIRED</p>
+          <h1 class="hero-giant-title">
+            <span>TIDELINE '27</span>
+            <em>THREE DAYS ON BRIGHTON SEAFRONT</em>
+          </h1>
+          <p class="hero-standfirst">
+            Coastal music, open-air pier cinema, and live fire kitchens. Browse the poster bill, build a personal clash-free timetable, inspect stage walking times, and export your weekend straight to your phone calendar.
+          </p>
+
+          <div class="hero-cta-cluster">
+            <a href="#lineup" class="btn-coral" data-nav-view="lineup">Explore Lineup</a>
+            <a href="#timetable" class="btn-seafoam" data-nav-view="timetable">Open Clashfinder Timetable</a>
+            <a href="#info" class="btn-ghost-light" data-nav-view="info">Weekend Passes &amp; Info</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Classic Festival Poster Bill (Every act opens dossier) -->
+      <section class="poster-bill-band" aria-labelledby="poster-bill-heading">
+        <div class="container">
+          <div class="bill-head-row">
+            <div>
+              <p class="mono-kicker">2027 OFFICIAL PROGRAMME BILL</p>
+              <h2 id="poster-bill-heading">Click any act on the poster for stage, set times &amp; audio notes</h2>
+            </div>
+            <button type="button" class="btn-outline-dark" data-nav-view="lineup">Filter all 27 acts &rarr;</button>
+          </div>
+
+          <div class="poster-bill-canvas" id="poster-bill-canvas"></div>
+        </div>
+      </section>
+
+      <!-- Weekend At-a-Glance Strip -->
+      <section class="weekend-glance-band" aria-labelledby="glance-heading">
+        <div class="container">
+          <h2 id="glance-heading" class="section-display-sm">Weekend At-a-Glance</h2>
+          <div class="day-glance-grid" id="day-glance-grid"></div>
+        </div>
+      </section>
+
+      <!-- Monochrome Partner Strip -->
+      <section class="partner-strip-band" aria-label="Festival partners">
+        <div class="container partner-strip-inner">
+          <span class="partner-strip-label">Supported by</span>
+          <ul class="partner-wordmarks">
+            <li><a href="#info" data-nav-view="info">SOUTH COAST AUDIO</a></li>
+            <li><a href="#info" data-nav-view="info">BRIGHTON SEAFRONT ARTS</a></li>
+            <li><a href="#info" data-nav-view="info">SUSSEX CRAFT BREWERS</a></li>
+            <li><a href="#info" data-nav-view="info">PIER FILM ARCHIVE</a></li>
+          </ul>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: LINEUP DISCOVERY -->
+    <section id="view-lineup" class="app-view" aria-label="Lineup discovery" hidden>
+      <div class="view-banner-dark">
+        <div class="container">
+          <p class="mono-kicker-light">ARTISTS, FILMS &amp; KITCHEN TALKS</p>
+          <h1>2027 Lineup &amp; Sessions</h1>
+          <p>Tap any artist card to inspect stage walking distance and time conflicts, or save sets directly into your weekend plan.</p>
+        </div>
+      </div>
+
+      <div class="filter-toolbar-sand">
+        <div class="container toolbar-stack">
+          <div class="toolbar-row-primary">
+            <div class="segment-pills" role="group" aria-label="Filter lineup by day">
+              <button type="button" class="seg-btn" data-lineup-day="all" aria-pressed="true">All Days</button>
+              <button type="button" class="seg-btn" data-lineup-day="Fri" aria-pressed="false">Fri 18 Jun</button>
+              <button type="button" class="seg-btn" data-lineup-day="Sat" aria-pressed="false">Sat 19 Jun</button>
+              <button type="button" class="seg-btn" data-lineup-day="Sun" aria-pressed="false">Sun 20 Jun</button>
+            </div>
+
+            <div class="search-inline-box">
+              <label for="lineup-search" class="visually-hidden">Search lineup</label>
+              <input id="lineup-search" type="search" placeholder="Search artist, city, or genre..." autocomplete="off">
+            </div>
+          </div>
+
+          <div class="toolbar-row-secondary">
+            <div class="stage-filter-pills" role="group" aria-label="Filter lineup by stage">
+              <button type="button" class="stage-chip" data-lineup-stage="all" aria-pressed="true">All Stages</button>
+              <button type="button" class="stage-chip" data-lineup-stage="main" aria-pressed="false"><i class="dot-stage-main"></i>Main Pavilion</button>
+              <button type="button" class="stage-chip" data-lineup-stage="harbour" aria-pressed="false"><i class="dot-stage-harbour"></i>Harbour Tent</button>
+              <button type="button" class="stage-chip" data-lineup-stage="cinema" aria-pressed="false"><i class="dot-stage-cinema"></i>Cinema Pier</button>
+              <button type="button" class="stage-chip" data-lineup-stage="lawn" aria-pressed="false"><i class="dot-stage-lawn"></i>Talks &amp; Food</button>
+            </div>
+
+            <div class="genre-inline">
+              <label for="lineup-genre">Category</label>
+              <select id="lineup-genre">
+                <option value="all">All Categories</option>
+                <option value="Live Band">Live Band</option>
+                <option value="Electronic">Electronic</option>
+                <option value="Jazz &amp; Soul">Jazz &amp; Soul</option>
+                <option value="Cinema">Cinema</option>
+                <option value="Talks &amp; Food">Talks &amp; Food</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container view-body-sand">
+        <p class="count-readout" id="lineup-count-readout"></p>
+        <div class="lineup-cards-grid" id="lineup-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CLASHFINDER TIMETABLE -->
+    <section id="view-timetable" class="app-view" aria-label="Clashfinder timetable" hidden>
+      <div class="view-banner-dark">
+        <div class="container timetable-banner-flex">
+          <div>
+            <p class="mono-kicker-light">BRIGHTON SEAFRONT TIMETABLE</p>
+            <h1>Clashfinder &amp; Stage Times</h1>
+          </div>
+          <div class="day-switch-dark" role="group" aria-label="Select timetable day">
+            <button type="button" class="day-dark-btn" data-tt-day="Fri" aria-pressed="true">Fri 18 Jun</button>
+            <button type="button" class="day-dark-btn" data-tt-day="Sat" aria-pressed="false">Sat 19 Jun</button>
+            <button type="button" class="day-dark-btn" data-tt-day="Sun" aria-pressed="false">Sun 20 Jun</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-toolbar-sand">
+        <div class="container toolbar-stack">
+          <div class="toolbar-row-primary">
+            <div class="segment-pills" role="group" aria-label="Jump to time window">
+              <button type="button" class="time-jump-btn" data-time-window="all" aria-pressed="true">Full Day</button>
+              <button type="button" class="time-jump-btn" data-time-window="afternoon" aria-pressed="false">Afternoon 13–17</button>
+              <button type="button" class="time-jump-btn" data-time-window="evening" aria-pressed="false">Evening 17–21</button>
+              <button type="button" class="time-jump-btn" data-time-window="late" aria-pressed="false">Late 21+</button>
+            </div>
+
+            <div class="mode-toggle-group" role="group" aria-label="Timetable layout">
+              <button type="button" class="mode-seg-btn" data-tt-mode="grid" aria-pressed="true">Clashfinder Grid</button>
+              <button type="button" class="mode-seg-btn" data-tt-mode="list" aria-pressed="false">Compact List</button>
+            </div>
+          </div>
+
+          <div class="toolbar-row-secondary">
+            <div class="stage-filter-pills" role="group" aria-label="Filter timetable by stage">
+              <button type="button" class="tt-stage-chip" data-tt-stage="all" aria-pressed="true">All Stages</button>
+              <button type="button" class="tt-stage-chip" data-tt-stage="main" aria-pressed="false"><i class="dot-stage-main"></i>Main Pavilion</button>
+              <button type="button" class="tt-stage-chip" data-tt-stage="harbour" aria-pressed="false"><i class="dot-stage-harbour"></i>Harbour Tent</button>
+              <button type="button" class="tt-stage-chip" data-tt-stage="cinema" aria-pressed="false"><i class="dot-stage-cinema"></i>Cinema Pier</button>
+              <button type="button" class="tt-stage-chip" data-tt-stage="lawn" aria-pressed="false"><i class="dot-stage-lawn"></i>Talks &amp; Food</button>
+            </div>
+
+            <div class="search-inline-box">
+              <label for="tt-search" class="visually-hidden">Filter timetable</label>
+              <input id="tt-search" type="search" placeholder="Filter sets..." autocomplete="off">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container view-body-sand">
+        <div class="tt-status-strip">
+          <span id="tt-summary-label"></span>
+          <span class="tt-clash-legend" id="tt-clash-alert" hidden>Time overlap detected in your plan &mdash; open My Plan to resolve</span>
+        </div>
+
+        <div id="clashfinder-container" class="clashfinder-container"></div>
+        <div id="timetable-list-container" class="timetable-list-container" hidden></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: INTERACTIVE SEAFRONT VENUE MAP -->
+    <section id="view-map" class="app-view" aria-label="Seafront map and stage guide" hidden>
+      <div class="view-banner-dark">
+        <div class="container">
+          <p class="mono-kicker-light">BRIGHTON PROMENADE LAYOUT</p>
+          <h1>Interactive Venue Map &amp; Stage Inspector</h1>
+          <p>Select any stage below to inspect walking times between arenas, accessibility notes, and that stage's full weekend running order.</p>
+        </div>
+      </div>
+
+      <div class="container view-body-sand">
+        <div class="map-workspace">
+          <div class="map-svg-card">
+            <svg viewBox="0 0 920 460" class="seafront-map-svg" role="img" aria-labelledby="seafront-map-title">
+              <title id="seafront-map-title">Tideline '27 Brighton Seafront Venue Map</title>
+              <rect x="0" y="0" width="920" height="460" rx="8" fill="#FAF7F0"/>
+              <!-- Sea & Shoreline -->
+              <path d="M0 318 Q 230 296 460 320 T 920 306 L 920 460 L 0 460 Z" fill="#0B222A"/>
+              <path d="M0 344 Q 230 324 460 346 T 920 333" stroke="#20C997" stroke-width="2" fill="none" opacity="0.55"/>
+              <path d="M0 304 Q 230 282 460 306 T 920 292" stroke="#E5DEC9" stroke-width="8" fill="none"/>
+              <text x="24" y="426" font-family="JetBrains Mono, monospace" font-size="12" fill="#9BBBC4">ENGLISH CHANNEL &middot; LOW TIDE 14:20 / HIGH TIDE 20:45</text>
+
+              <!-- Promenade Avenue -->
+              <rect x="24" y="28" width="872" height="30" rx="4" fill="#E9E2D2"/>
+              <text x="40" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="#3B4549">MADEIRA DRIVE PROMENADE &middot; STEP-FREE ACCESSWAY</text>
+
+              <!-- Essential Facilities -->
+              <g class="map-amenity">
+                <rect x="24" y="80" width="156" height="36" rx="4" fill="#FFFFFF" stroke="#B6B0A0"/>
+                <text x="102" y="102" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" fill="#132227">Main Gate &amp; Box Office</text>
+
+                <rect x="24" y="128" width="156" height="34" rx="4" fill="#FFFFFF" stroke="#B6B0A0"/>
+                <text x="102" y="149" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" fill="#132227">Rail Shuttle Stop</text>
+
+                <rect x="426" y="80" width="138" height="36" rx="4" fill="#FFFFFF" stroke="#B6B0A0"/>
+                <text x="495" y="102" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" fill="#132227">Free Water Refill</text>
+
+                <rect x="426" y="128" width="138" height="34" rx="4" fill="#FFFFFF" stroke="#B6B0A0"/>
+                <text x="495" y="149" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" fill="#132227">First Aid &amp; Welfare</text>
+
+                <rect x="756" y="80" width="140" height="36" rx="4" fill="#FFFFFF" stroke="#B6B0A0"/>
+                <text x="826" y="102" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" fill="#132227">Street Food Market</text>
+
+                <rect x="756" y="128" width="140" height="34" rx="4" fill="#FFFFFF" stroke="#B6B0A0"/>
+                <text x="826" y="149" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="600" fill="#132227">Accessible Viewing</text>
+              </g>
+
+              <!-- 4 Clickable Stage Zones -->
+              <g class="map-stage-node" role="button" tabindex="0" data-map-stage="main" aria-label="Select Main Pavilion stage">
+                <rect x="196" y="80" width="214" height="84" rx="6" fill="#081217" stroke="#FF4D2E" stroke-width="3"/>
+                <circle cx="214" cy="100" r="6" fill="#FF4D2E"/>
+                <text x="228" y="104" font-family="JetBrains Mono, monospace" font-size="10" fill="#FF927E">STAGE 01</text>
+                <text x="212" y="129" font-family="Big Shoulders Display, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">MAIN PAVILION</text>
+                <text x="212" y="149" font-family="DM Sans, sans-serif" font-size="10.5" fill="#C4D2D6">Covered Band Arena &middot; 1,800 cap</text>
+              </g>
+
+              <g class="map-stage-node" role="button" tabindex="0" data-map-stage="harbour" aria-label="Select Harbour Tent stage">
+                <rect x="196" y="184" width="214" height="84" rx="6" fill="#081217" stroke="#20C997" stroke-width="3"/>
+                <circle cx="214" cy="204" r="6" fill="#20C997"/>
+                <text x="228" y="208" font-family="JetBrains Mono, monospace" font-size="10" fill="#8CF2D3">STAGE 02</text>
+                <text x="212" y="233" font-family="Big Shoulders Display, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">HARBOUR TENT</text>
+                <text x="212" y="253" font-family="DM Sans, sans-serif" font-size="10.5" fill="#C4D2D6">Sound-System &amp; Late Electronic</text>
+              </g>
+
+              <g class="map-stage-node" role="button" tabindex="0" data-map-stage="lawn" aria-label="Select Talks and Food Lawn">
+                <rect x="580" y="80" width="160" height="84" rx="6" fill="#081217" stroke="#3B9EFF" stroke-width="3"/>
+                <circle cx="598" cy="100" r="5" fill="#3B9EFF"/>
+                <text x="611" y="104" font-family="JetBrains Mono, monospace" font-size="10" fill="#9ECAFF">ZONE 04</text>
+                <text x="596" y="129" font-family="Big Shoulders Display, sans-serif" font-size="21" font-weight="800" fill="#FFFFFF">TALKS &amp; LAWN</text>
+                <text x="596" y="149" font-family="DM Sans, sans-serif" font-size="10.5" fill="#C4D2D6">Fire Kitchen &amp; Panels</text>
+              </g>
+
+              <!-- Cinema Pier extending into sea -->
+              <g class="map-stage-node" role="button" tabindex="0" data-map-stage="cinema" aria-label="Select Cinema Pier stage">
+                <rect x="520" y="200" width="210" height="184" rx="6" fill="#081217" stroke="#E59F1C" stroke-width="3"/>
+                <circle cx="538" cy="222" r="6" fill="#E59F1C"/>
+                <text x="552" y="226" font-family="JetBrains Mono, monospace" font-size="10" fill="#FAD284">PIER DECK 03</text>
+                <text x="536" y="254" font-family="Big Shoulders Display, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">CINEMA PIER</text>
+                <text x="536" y="276" font-family="DM Sans, sans-serif" font-size="11" fill="#C4D2D6">Seated Open-Air Screenings</text>
+                <text x="536" y="296" font-family="DM Sans, sans-serif" font-size="11" fill="#C4D2D6">Wireless Headphones</text>
+              </g>
+            </svg>
+
+            <div class="mobile-seafront-map" aria-label="Interactive mobile venue map">
+              <div class="mob-map-promenade">MADEIRA DRIVE PROMENADE &middot; STEP-FREE ACCESSWAY</div>
+              <div class="mob-map-stages" role="group" aria-label="Festival stages on mobile map">
+                <button type="button" class="mob-stage-tile" data-map-stage="main" aria-pressed="true">
+                  <span class="mob-tile-tag"><i class="dot-stage-main"></i>STAGE 01</span>
+                  <strong>MAIN PAVILION</strong>
+                  <span class="mob-tile-sub">1,800 cap &middot; Covered bands</span>
+                </button>
+                <button type="button" class="mob-stage-tile" data-map-stage="harbour" aria-pressed="false">
+                  <span class="mob-tile-tag"><i class="dot-stage-harbour"></i>STAGE 02</span>
+                  <strong>HARBOUR TENT</strong>
+                  <span class="mob-tile-sub">Sound-system &amp; late DJs</span>
+                </button>
+                <button type="button" class="mob-stage-tile" data-map-stage="lawn" aria-pressed="false">
+                  <span class="mob-tile-tag"><i class="dot-stage-lawn"></i>ZONE 04</span>
+                  <strong>TALKS &amp; LAWN</strong>
+                  <span class="mob-tile-sub">Fire kitchen &amp; panels</span>
+                </button>
+                <button type="button" class="mob-stage-tile" data-map-stage="cinema" aria-pressed="false">
+                  <span class="mob-tile-tag"><i class="dot-stage-cinema"></i>PIER DECK 03</span>
+                  <strong>CINEMA PIER</strong>
+                  <span class="mob-tile-sub">Seated screenings &middot; audio</span>
+                </button>
+              </div>
+              <div class="mob-map-tide">ENGLISH CHANNEL &middot; LOW 14:20 / HIGH 20:45</div>
+              <ul class="mob-map-amenities" aria-label="Essential site facilities">
+                <li>Main Gate &amp; Box Office</li>
+                <li>Free Water Refill</li>
+                <li>First Aid &amp; Welfare</li>
+                <li>Street Food Market</li>
+                <li>Accessible Viewing</li>
+                <li>Rail Shuttle Stop</li>
+              </ul>
+            </div>
+
+            <div class="map-quick-stage-bar">
+              <span>Inspect stage:</span>
+              <button type="button" class="stage-chip" data-map-stage="main" aria-pressed="true"><i class="dot-stage-main"></i>Main Pavilion</button>
+              <button type="button" class="stage-chip" data-map-stage="harbour" aria-pressed="false"><i class="dot-stage-harbour"></i>Harbour Tent</button>
+              <button type="button" class="stage-chip" data-map-stage="cinema" aria-pressed="false"><i class="dot-stage-cinema"></i>Cinema Pier</button>
+              <button type="button" class="stage-chip" data-map-stage="lawn" aria-pressed="false"><i class="dot-stage-lawn"></i>Talks &amp; Lawn</button>
+            </div>
+          </div>
+
+          <aside class="stage-inspector-card" aria-live="polite">
+            <div class="insp-stage-head">
+              <span class="insp-stage-pill" id="map-insp-pill">STAGE 01</span>
+              <h2 id="map-insp-title">Main Pavilion</h2>
+              <p id="map-insp-desc"></p>
+            </div>
+
+            <div class="walk-matrix-box">
+              <h3>Walking Times From Here</h3>
+              <ul class="walk-times-list" id="map-walk-list"></ul>
+            </div>
+
+            <div class="stage-schedule-box">
+              <div class="stage-day-head">
+                <h3>Stage Running Order</h3>
+                <div class="mini-day-switch" role="group" aria-label="Filter stage running order by day">
+                  <button type="button" class="mini-day-btn" data-map-day="Fri" aria-pressed="true">Fri</button>
+                  <button type="button" class="mini-day-btn" data-map-day="Sat" aria-pressed="false">Sat</button>
+                  <button type="button" class="mini-day-btn" data-map-day="Sun" aria-pressed="false">Sun</button>
+                </div>
+              </div>
+              <div class="stage-runs-list" id="map-stage-runs"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: PRACTICAL INFO, PASSES & SPONSORS -->
+    <section id="view-info" class="app-view" aria-label="Festival passes, FAQ and sponsors" hidden>
+      <div class="view-banner-dark">
+        <div class="container">
+          <p class="mono-kicker-light">VISITING BRIGHTON SEAFRONT</p>
+          <h1>Passes, Practical Info &amp; Sponsors</h1>
+          <p>Everything attendees need before arriving at Madeira Drive: pass options, accessibility, travel, and the partners making 2027 happen.</p>
+        </div>
+      </div>
+
+      <div class="container view-body-sand info-stack">
+        <section class="passes-block" aria-labelledby="passes-heading">
+          <div class="info-block-head">
+            <h2 id="passes-heading">2027 Festival Pass Tiers</h2>
+            <p>All sessions at Main Pavilion, Harbour Tent, Cinema Pier &amp; Lawn are covered by a wristband. Box Office reservations open via partner ticketing.</p>
+          </div>
+          <div class="passes-grid">
+            <article class="pass-card">
+              <span class="pass-kicker">Full 3 Days</span>
+              <h3>Weekend Wristband</h3>
+              <p class="pass-price">&pound;115</p>
+              <ul>
+                <li>Fri 18 – Sun 20 Jun full arena entry</li>
+                <li>Guaranteed Cinema Pier headset allocation</li>
+                <li>Direct re-entry via seafront wristband</li>
+              </ul>
+            </article>
+            <article class="pass-card pass-card-accent">
+              <span class="pass-kicker">Single Day</span>
+              <h3>Fri, Sat or Sun Day Pass</h3>
+              <p class="pass-price">&pound;48</p>
+              <ul>
+                <li>Any one festival day across all 4 stages</li>
+                <li>Valid 12:30 until close (00:00 late stage)</li>
+                <li>Same access to free water points &amp; food lawn</li>
+              </ul>
+            </article>
+            <article class="pass-card">
+              <span class="pass-kicker">Brighton &amp; Student</span>
+              <h3>BN1 Resident / Student Weekend</h3>
+              <p class="pass-price">&pound;85</p>
+              <ul>
+                <li>25% discount for BN1/BN2 postcodes &amp; NUS ID</li>
+                <li>Includes Friday evening opening concert</li>
+                <li>Box office pickup at Main Gate</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="faq-block" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Attendee Guide &amp; Accessibility</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Getting to Brighton Seafront &amp; Late Rail Shuttles</summary>
+              <p>Brighton Railway Station is a 12-minute walk downhill to Madeira Drive. Dedicated electric shuttle buses run back to Brighton Station every 10 minutes between 22:00 and 00:30 each night for all wristband holders.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Accessibility, Step-Free Viewing &amp; Captioned Screenings</summary>
+              <p>Every stage and coastal boardwalk ramp is step-free with solid ground matting across the Talks &amp; Food Lawn. Cinema Pier films are captioned daily, and complimentary companion tickets are issued directly through our access desk.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Food, Water Refills &amp; Cashless Bars</summary>
+              <p>Empty reusable water bottles are welcome and free filtered tap stations sit between Main Pavilion and Harbour Tent. All bars and street food kitchens operate contactless card/phone tap payments.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="sponsors-block" aria-labelledby="sponsors-heading">
+          <h2 id="sponsors-heading">2027 Sponsors &amp; Cultural Partners</h2>
+          <div class="sponsors-tier-grid">
+            <div class="sponsor-tier-card">
+              <span>Headline Audio Partner</span>
+              <strong>South Coast Sound &amp; Lighting</strong>
+              <p>Acoustic engineering across Main Pavilion and late-night Harbour Tent rigs.</p>
+            </div>
+            <div class="sponsor-tier-card">
+              <span>Cinema &amp; Heritage Partner</span>
+              <strong>Pier Film Archive &amp; Brighton Arts Council</strong>
+              <p>Curating twelve coastal documentary shorts and open-air twilight screenings.</p>
+            </div>
+            <div class="sponsor-tier-card">
+              <span>Local Hospitality Partners</span>
+              <strong>Sussex Craft Brewers &middot; Chalkwell Coffee Roasters</strong>
+              <p>Independent draught bars and morning espresso carts on Madeira Drive.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Native Bottom Tab Bar (<= 768px) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="bot-tab" data-nav-view="home" aria-pressed="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V21H3V10.5z"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="bot-tab" data-nav-view="lineup" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
+      <span>Lineup</span>
+    </button>
+    <button type="button" class="bot-tab" data-nav-view="timetable" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+      <span>Schedule</span>
+    </button>
+    <button type="button" class="bot-tab" data-nav-view="map" aria-pressed="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <span>Map</span>
+    </button>
+    <button type="button" class="bot-tab" id="mobile-plan-btn" aria-haspopup="dialog">
+      <span class="bot-plan-pill" id="bot-plan-count">0</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4V4z"/></svg>
+      <span>Plan</span>
+    </button>
+  </nav>
+
+  <!-- Artist & Session Dossier Modal -->
+  <dialog id="session-dialog" class="session-dialog" closedby="any" aria-labelledby="sess-artist">
+    <div class="sess-shell">
+      <button type="button" class="dialog-close-x" id="close-sess-btn" aria-label="Close session details">&times;</button>
+      <div class="sess-stage-band" id="sess-stage-band">
+        <span class="sess-stage-name" id="sess-stage-name"></span>
+        <span class="sess-time-badge" id="sess-time-badge"></span>
+      </div>
+
+      <div class="sess-body">
+        <p class="sess-meta-line" id="sess-origin"></p>
+        <h2 id="sess-artist"></h2>
+        <p class="sess-blurb" id="sess-blurb"></p>
+
+        <div class="sess-clash-alert" id="sess-clash-alert" hidden>
+          <strong>Time Overlap Notice</strong>
+          <p id="sess-clash-text"></p>
+        </div>
+
+        <dl class="sess-facts">
+          <div><dt>Access</dt><dd id="sess-access"></dd></div>
+          <div><dt>Walk time</dt><dd id="sess-walk"></dd></div>
+        </dl>
+
+        <div class="sess-actions">
+          <button type="button" class="btn-coral" id="sess-toggle-plan-btn">Add to My Plan</button>
+          <button type="button" class="btn-outline-dark" id="sess-show-map-btn">Show Stage on Map</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- My Plan Drawer with Clash Resolver, Share Link & .ics Export -->
+  <dialog id="plan-dialog" class="plan-dialog" closedby="any" aria-labelledby="plan-title">
+    <div class="plan-shell">
+      <div class="plan-head">
+        <div>
+          <h2 id="plan-title">My Weekend Plan</h2>
+          <p class="plan-sub" id="plan-sub-copy">Save sets from the poster, lineup, or Clashfinder timetable.</p>
+        </div>
+        <button type="button" class="dialog-close-x" id="close-plan-btn" aria-label="Close my plan">&times;</button>
+      </div>
+
+      <div class="plan-scroll" id="plan-scroll-body"></div>
+
+      <div class="plan-foot">
+        <div class="plan-foot-row">
+          <button type="button" class="btn-coral" id="export-ics-btn">Export .ics Calendar</button>
+          <button type="button" class="btn-outline-dark" id="copy-plan-link-btn">Copy Plan Link</button>
+          <button type="button" class="btn-text-muted" id="clear-plan-btn">Clear</button>
+        </div>
+        <p id="plan-feedback" class="plan-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

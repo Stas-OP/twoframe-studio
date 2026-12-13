@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunroom Coffee Co. | Specialty Roastery &amp; Neighbourhood Bars</title>
+  <meta name="description" content="Small-batch specialty coffee roasted in East London. Shop single-origin filter and house espresso, configure flexible subscriptions, or visit our Dalston and Brighton bars.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="tf-preview-strip" id="tf-demo-pill">
+    <span>Twoframe Studio &middot; Concept Demo</span>
+    <a href="../../portfolio.html">&larr; Back to Portfolio</a>
+  </div>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div class="announcement-bar" role="region" aria-label="Roastery dispatch notice">
+    <p>Fresh roasts ship every Monday &amp; Thursday &middot; Free UK delivery over &pound;28 &middot; Use code <strong>MORNING10</strong> for 10% off</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-grid">
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#shop">Shop Coffee</a></li>
+          <li><a href="#subscribe">Subscriptions</a></li>
+          <li><a href="#brew-guides">Brew Guides</a></li>
+          <li><a href="#cafes">Cafes &amp; Menu</a></li>
+        </ul>
+      </nav>
+
+      <a href="#top" class="brand-logo" id="top" aria-label="Sunroom Coffee Co. home">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="10.5" r="5.5" fill="#C88A2B"/>
+          <path d="M5 14H23V17.5C23 22.1944 19.1944 26 14.5 26H13.5C8.80558 26 5 22.1944 5 17.5V14Z" fill="#102A43"/>
+        </svg>
+        <span class="brand-wordmark">SUNROOM</span>
+      </a>
+
+      <div class="header-utility">
+        <a href="#roastery" class="utility-link">Roastery</a>
+        <button type="button" class="bag-trigger" id="open-bag-btn" aria-haspopup="dialog">
+          <span>Bag</span>
+          <span class="bag-badge" id="bag-count">0</span>
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+      <ul class="mobile-nav-list">
+        <li><a href="#shop">Shop Coffee</a></li>
+        <li><a href="#subscribe">Subscriptions</a></li>
+        <li><a href="#brew-guides">Brew Guides</a></li>
+        <li><a href="#roastery">Roastery</a></li>
+        <li><a href="#cafes">Cafes &amp; Menu</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-stage" aria-labelledby="main-heading">
+      <img
+        class="hero-bg-img"
+        src="assets/sunroom-hero.jpg"
+        alt="Sunlit interior of Sunroom Coffee Co. showing a deep Delft-blue tiled espresso counter, oak bar, and window seating"
+        width="1408"
+        height="792">
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-overlay">
+        <div class="hero-editorial">
+          <p class="hero-kicker">DALSTON E8 &middot; BRIGHTON BN1</p>
+          <h1 id="main-heading" tabindex="-1">Roasted bright for slow mornings.</h1>
+          <p class="hero-subtitle">
+            Traceable seasonal coffees roasted on our Loring smart roaster in East London, poured daily with laminated sourdough pastry.
+          </p>
+          <div class="hero-actions">
+            <a href="#shop" class="btn-ivory">Shop current harvest</a>
+            <a href="#subscribe" class="link-light">Explore subscriptions <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+
+        <button type="button" class="lot-caption-card" data-open-pdp="ethiopia-guji" aria-label="Inspect Ethiopia Guji Uraga lot details">
+          <span class="lot-caption-eyebrow">Roasting this week</span>
+          <strong class="lot-caption-name">Ethiopia Guji Uraga</strong>
+          <span class="lot-caption-meta">Washed Heirloom &middot; Lot 14 &middot; Bergamot, jasmine, apricot</span>
+          <span class="lot-caption-cta">View lot sheet &amp; buy &rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="shop" class="shop-section">
+      <div class="container">
+        <div class="shop-toolbar">
+          <div class="shop-heading-group">
+            <p class="eyebrow-muted">Current Release</p>
+            <h2>Freshly Roasted Coffee</h2>
+            <p class="section-sub">Whole bean or ground cleanly to order on Monday and Thursday roast mornings.</p>
+          </div>
+
+          <div class="shop-controls">
+            <div class="category-tabs" role="group" aria-label="Filter coffees by brew style">
+              <button type="button" class="cat-btn" data-shop-filter="all" aria-pressed="true">All Coffees (6)</button>
+              <button type="button" class="cat-btn" data-shop-filter="filter" aria-pressed="false">Filter</button>
+              <button type="button" class="cat-btn" data-shop-filter="espresso" aria-pressed="false">Espresso</button>
+              <button type="button" class="cat-btn" data-shop-filter="decaf-bundle" aria-pressed="false">Decaf &amp; Bundles</button>
+            </div>
+
+            <div class="sort-control">
+              <label for="shop-sort">Sort</label>
+              <select id="shop-sort">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="roast-asc">Roast: Light to Medium</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="brew-guides" class="brew-section" aria-labelledby="brew-heading">
+      <div class="container brew-layout">
+        <div class="brew-photo-col">
+          <figure class="editorial-frame">
+            <img
+              src="assets/sunroom-pourover.jpg"
+              alt="Glass V60 pour-over server with freshly brewed filter coffee and matte black gooseneck kettle on sunlit oak table"
+              width="1408"
+              height="792"
+              loading="lazy">
+            <figcaption>Dalston House ratio calibration &middot; 94&deg;C water, soft remineralised brew water (65 ppm).</figcaption>
+          </figure>
+        </div>
+
+        <div class="brew-calculator-col">
+          <p class="eyebrow-muted">Barista Calibration</p>
+          <h2 id="brew-heading">Interactive Brew Ratio Calculator</h2>
+          <p class="brew-intro">Dial in the exact dose, water temperature, and timed pour schedule for your kitchen setup.</p>
+
+          <div class="calc-card">
+            <div class="calc-row">
+              <span class="calc-label">Brew Method</span>
+              <div class="calc-segment" role="group" aria-label="Select brew method">
+                <button type="button" class="calc-pill" data-method="v60" aria-pressed="true">V60 Pour Over</button>
+                <button type="button" class="calc-pill" data-method="espresso" aria-pressed="false">Espresso</button>
+                <button type="button" class="calc-pill" data-method="frenchpress" aria-pressed="false">French Press</button>
+                <button type="button" class="calc-pill" data-method="aeropress" aria-pressed="false">AeroPress</button>
+              </div>
+            </div>
+
+            <div class="calc-row calc-split">
+              <div>
+                <div class="calc-slider-head">
+                  <label for="brew-dose-slider" class="calc-label">Coffee Dose / Servings</label>
+                  <strong class="dose-readout" id="dose-readout">18g &middot; 1 cup</strong>
+                </div>
+                <input type="range" id="brew-dose-slider" min="12" max="48" step="2" value="18">
+              </div>
+
+              <div>
+                <span class="calc-label">Extraction Balance</span>
+                <div class="calc-segment" role="group" aria-label="Select extraction strength">
+                  <button type="button" class="strength-pill" data-strength="bright" aria-pressed="false">Bright</button>
+                  <button type="button" class="strength-pill" data-strength="balanced" aria-pressed="true">Balanced</button>
+                  <button type="button" class="strength-pill" data-strength="rich" aria-pressed="false">Rich</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-metrics" id="calc-metrics">
+              <div class="metric-box">
+                <span>Coffee</span>
+                <strong id="out-dose">18g</strong>
+              </div>
+              <div class="metric-box">
+                <span id="out-yield-label">Water</span>
+                <strong id="out-water">288ml</strong>
+              </div>
+              <div class="metric-box">
+                <span>Temp</span>
+                <strong id="out-temp">94&deg;C</strong>
+              </div>
+              <div class="metric-box">
+                <span>Grind &amp; Time</span>
+                <strong id="out-time">Medium-Fine &middot; 2:45</strong>
+              </div>
+            </div>
+
+            <div class="pour-steps-wrap">
+              <h3 class="pour-steps-title" id="pour-steps-title">3-Step Pour Schedule (1:16)</h3>
+              <ol class="pour-steps-list" id="pour-steps-list"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roastery" class="roastery-story-band">
+      <div class="roastery-media">
+        <img
+          src="assets/sunroom-roastery.jpg"
+          alt="Freshly roasted specialty coffee beans cooling in cast-iron perforated tray beside burlap origin sacks"
+          width="1408"
+          height="792"
+          loading="lazy">
+      </div>
+      <div class="roastery-copy-panel">
+        <div class="roastery-copy-inner">
+          <p class="eyebrow-brass">Traceable Sourcing</p>
+          <h2>Low-emission convection roasting paired with long-term farm contracts.</h2>
+          <p>
+            Every green lot enters our East London roastery through direct grower partnerships in Ethiopia, Colombia, and Kenya. We publish farm-gate prices, roast lightly for clarity and sweetness, and drop seasonal harvests on a tight eight-week rotation.
+          </p>
+          <dl class="roastery-ledger">
+            <div>
+              <dt>Roast schedule</dt>
+              <dd>Mon &amp; Thu, dispatched same afternoon</dd>
+            </div>
+            <div>
+              <dt>Packaging</dt>
+              <dd>Home-compostable valves &amp; unbleached cartons</dd>
+            </div>
+            <div>
+              <dt>Price transparency</dt>
+              <dd>Min. 2.4x Fairtrade farm-gate benchmark</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="subscribe" class="subscription-section" aria-labelledby="sub-heading">
+      <div class="container sub-grid">
+        <div class="sub-intro-col">
+          <p class="eyebrow-muted">Flexible Standing Order</p>
+          <h2 id="sub-heading">Roaster's Table Subscription</h2>
+          <p class="section-lead">
+            Save 15% on every shipment and get first access to single-estate competition lots before they hit the cafe shelves. Pause, skip, or swap grind settings in one click.
+          </p>
+          <ul class="sub-benefits">
+            <li>Roast profile matched to your brewer each Thursday</li>
+            <li>Ships free anywhere in the UK on orders of 2+ bags</li>
+            <li>Complimentary printed cupping card inside every box</li>
+          </ul>
+        </div>
+
+        <div class="sub-builder-card">
+          <div class="sub-step">
+            <span class="sub-step-num">01</span>
+            <div class="sub-step-body">
+              <span class="calc-label">Roast Rotation</span>
+              <div class="sub-options" role="group" aria-label="Subscription roast profile">
+                <button type="button" class="sub-opt-btn" data-sub-profile="seasonal-filter" aria-pressed="true">
+                  <strong>Seasonal Filter</strong>
+                  <span>Washed &amp; honey micro-lots</span>
+                </button>
+                <button type="button" class="sub-opt-btn" data-sub-profile="house-espresso" aria-pressed="false">
+                  <strong>House Espresso</strong>
+                  <span>Chocolate, nut &amp; stonefruit</span>
+                </button>
+                <button type="button" class="sub-opt-btn" data-sub-profile="roasters-mix" aria-pressed="false">
+                  <strong>Roaster's Pair</strong>
+                  <span>1 filter + 1 espresso per drop</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-step">
+            <span class="sub-step-num">02</span>
+            <div class="sub-step-body">
+              <span class="calc-label">Bags per Delivery (250g)</span>
+              <div class="sub-pill-row" role="group" aria-label="Bags per delivery">
+                <button type="button" class="sub-qty-btn" data-sub-bags="1" aria-pressed="false">1 Bag (250g)</button>
+                <button type="button" class="sub-qty-btn" data-sub-bags="2" aria-pressed="true">2 Bags (500g)</button>
+                <button type="button" class="sub-qty-btn" data-sub-bags="4" aria-pressed="false">4 Bags (1kg)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-step">
+            <span class="sub-step-num">03</span>
+            <div class="sub-step-body">
+              <span class="calc-label">Cadence &amp; Grind</span>
+              <div class="sub-select-pair">
+                <label class="visually-hidden" for="sub-cadence">Delivery frequency</label>
+                <select id="sub-cadence">
+                  <option value="2w">Every 2 weeks</option>
+                  <option value="4w">Every 4 weeks</option>
+                  <option value="1w">Weekly</option>
+                </select>
+                <label class="visually-hidden" for="sub-grind">Subscription grind</label>
+                <select id="sub-grind">
+                  <option value="Whole Bean">Whole Bean</option>
+                  <option value="V60 / Pour Over">V60 / Pour Over</option>
+                  <option value="Espresso">Espresso</option>
+                  <option value="Cafetiere">Cafetiere</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-checkout-foot">
+            <div class="sub-price-summary">
+              <strong id="sub-total-price">&pound;23.80 / delivery</strong>
+              <span id="sub-savings-note">15% subscriber savings (&pound;4.20 off) &middot; Free delivery</span>
+            </div>
+            <button type="button" class="btn-navy-solid" id="add-subscription-btn">Add subscription to bag</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cafes" class="cafes-section" aria-labelledby="cafes-heading">
+      <div class="container">
+        <div class="cafes-top-grid">
+          <div class="cafe-menu-col">
+            <p class="eyebrow-muted">Visit &amp; Eat</p>
+            <h2 id="cafes-heading">Neighbourhood Bars &amp; Bakery</h2>
+            <p class="section-sub">Dialled-in espresso, hand-poured single origins, and morning viennoiserie baked from stoneground heritage grain.</p>
+
+            <div class="menu-tabs" role="tablist" aria-label="Cafe food and drink menus">
+              <button type="button" role="tab" id="tab-espresso" class="menu-tab-btn" aria-selected="true" aria-controls="panel-espresso" tabindex="0">Espresso Bar</button>
+              <button type="button" role="tab" id="tab-pourover" class="menu-tab-btn" aria-selected="false" aria-controls="panel-pourover" tabindex="-1">Pour Over</button>
+              <button type="button" role="tab" id="tab-bakery" class="menu-tab-btn" aria-selected="false" aria-controls="panel-bakery" tabindex="-1">Bakery &amp; Tartines</button>
+            </div>
+
+            <div id="panel-espresso" class="menu-panel" role="tabpanel" aria-labelledby="tab-espresso">
+              <ul class="menu-ledger">
+                <li><div><strong>Double Espresso</strong><span>Dalston House or Guest Single Origin</span></div><span class="menu-price">&pound;3.20</span></li>
+                <li><div><strong>Cortado / Macchiato</strong><span>Equal parts velvety Estate Dairy or Minor Figures oat</span></div><span class="menu-price">&pound;3.50</span></li>
+                <li><div><strong>Flat White</strong><span>19g double ristretto, micro-textured milk (6oz)</span></div><span class="menu-price">&pound;3.80</span></li>
+                <li><div><strong>Iced Shakerato</strong><span>Espresso shaken with Demerara syrup over block ice</span></div><span class="menu-price">&pound;4.20</span></li>
+                <li><div><strong>Cold Brew Tonic</strong><span>16-hour Ethiopia Guji concentrate &amp; grapefruit tonic</span></div><span class="menu-price">&pound;4.40</span></li>
+              </ul>
+            </div>
+
+            <div id="panel-pourover" class="menu-panel" role="tabpanel" aria-labelledby="tab-pourover" hidden>
+              <ul class="menu-ledger">
+                <li><div><strong>Batch Filter (House)</strong><span>Rotating washed African origin brewed fresh every 40 min</span></div><span class="menu-price">&pound;3.40</span></li>
+                <li><div><strong>V60 Ethiopia Guji Uraga</strong><span>Jasmine blossom, bergamot oil, white peach finish</span></div><span class="menu-price">&pound;5.20</span></li>
+                <li><div><strong>V60 Colombia Pink Bourbon</strong><span>Pink grapefruit, panela sweetness, silky clarity</span></div><span class="menu-price">&pound;5.60</span></li>
+                <li><div><strong>Iced Japanese Flash Brew</strong><span>Colombia Huila brewed straight over crystal ice</span></div><span class="menu-price">&pound;5.40</span></li>
+              </ul>
+            </div>
+
+            <div id="panel-bakery" class="menu-panel" role="tabpanel" aria-labelledby="tab-bakery" hidden>
+              <ul class="menu-ledger">
+                <li><div><strong>Cardamom Morning Knot</strong><span>Twisted brioche dough layered with freshly cracked cardamom</span></div><span class="menu-price">&pound;4.10</span></li>
+                <li><div><strong>Cultured Butter Croissant</strong><span>36-hour cold fermentation, Normandie butter layers</span></div><span class="menu-price">&pound;3.90</span></li>
+                <li><div><strong>Whipped Ricotta Tartine</strong><span>Roasted figs, thyme honey &amp; toasted hazelnuts on country loaf</span></div><span class="menu-price">&pound;8.50</span></li>
+                <li><div><strong>Soft Egg &amp; Comt&eacute; Roll</strong><span>Warm milk bun, chive aioli, pickled shallot relish</span></div><span class="menu-price">&pound;7.80</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cafe-photo-col">
+            <figure class="editorial-frame">
+              <img
+                src="assets/sunroom-pastry.jpg"
+                alt="Marble cafe table with latte art in blue cup, iced oat coffee, cardamom bun, and flaky butter croissant"
+                width="1408"
+                height="792"
+                loading="lazy">
+              <figcaption>Morning bake at 07:30 daily &middot; Oat milk supplied at no surcharge.</figcaption>
+            </figure>
+
+            <div class="location-cards">
+              <article class="location-card">
+                <span class="loc-tag">London E8</span>
+                <h3>Dalston Bar &amp; Roastery</h3>
+                <p>42 Kingsland Road Wharf, London E8 3BA</p>
+                <p class="loc-hours">Mon–Fri 07:30–17:00 &middot; Sat–Sun 08:30–17:30</p>
+                <p class="loc-note">3 min walk from Dalston Junction &middot; Step-free terrace seating</p>
+              </article>
+
+              <article class="location-card">
+                <span class="loc-tag">Brighton BN1</span>
+                <h3>North Laine Espresso Room</h3>
+                <p>18 Kensington Gardens, Brighton BN1 4AL</p>
+                <p class="loc-hours">Daily 08:00–17:00</p>
+                <p class="loc-note">5 min from Brighton Station &middot; Dog-friendly &amp; outdoor benches</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="wholesale-band" id="wholesale">
+          <div class="wholesale-copy">
+            <p class="eyebrow-muted">Trade &amp; Office Supply</p>
+            <h3>Wholesale Coffee &amp; Pastry Dispatch</h3>
+            <p>We supply independent bakeries, design studios, and restaurants across London and Sussex with weekly 2kg/5kg bags, barista dial-in training, and tasting sample boxes.</p>
+          </div>
+
+          <form id="wholesale-form" class="wholesale-form" novalidate>
+            <div class="wf-grid">
+              <div class="wf-field">
+                <label for="wf-business">Cafe, Studio or Business</label>
+                <input id="wf-business" name="business" type="text" placeholder="e.g. Peloton Bakery" required>
+              </div>
+              <div class="wf-field">
+                <label for="wf-email">Work Email</label>
+                <input id="wf-email" name="email" type="email" placeholder="team@company.co.uk" required>
+              </div>
+              <div class="wf-field">
+                <label for="wf-volume">Weekly Volume</label>
+                <select id="wf-volume" name="volume">
+                  <option value="5-10kg">5–10 kg / week (Office or small bar)</option>
+                  <option value="15-30kg">15–30 kg / week (Full cafe programme)</option>
+                  <option value="event">One-off event batch or gift boxes</option>
+                </select>
+              </div>
+            </div>
+            <div class="wf-actions">
+              <button type="submit" class="btn-navy-solid">Request sample box</button>
+              <p id="wholesale-feedback" class="wf-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col-brand">
+        <span class="footer-brand-name">SUNROOM COFFEE CO.</span>
+        <p>Independent specialty coffee roastery &amp; neighbourhood bars in Dalston and Brighton. Concept commercial store built by Twoframe Studio.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop &amp; Subscribe</h4>
+        <ul>
+          <li><a href="#shop">Single-Origin Filter</a></li>
+          <li><a href="#shop">House Espresso</a></li>
+          <li><a href="#subscribe">Subscriptions (Save 15%)</a></li>
+          <li><a href="#brew-guides">Brew Ratios &amp; Recipes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Cafes &amp; Trade</h4>
+        <ul>
+          <li><a href="#cafes">Dalston E8 Roastery</a></li>
+          <li><a href="#cafes">Brighton BN1 Bar</a></li>
+          <li><a href="#wholesale">Wholesale Samples</a></li>
+          <li><a href="#cafes">Daily Bakery Menu</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Roastery Dispatch</h4>
+        <p class="footer-news-desc">Harvest arrivals and Thursday cuppings, twice a month.</p>
+        <form id="newsletter-form" class="newsletter-form" novalidate>
+          <label for="news-email" class="visually-hidden">Email for newsletter</label>
+          <input id="news-email" type="email" placeholder="you@domain.com" required>
+          <button type="submit">Join</button>
+        </form>
+        <p id="newsletter-status" class="news-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; Sunroom Coffee Co. &middot; London E8 &amp; Brighton BN1</p>
+      <p>Roasted fresh Mon &amp; Thu &middot; Compostable valve bags</p>
+    </div>
+  </footer>
+
+  <!-- Rich Product Detail Dialog (PDP) -->
+  <dialog id="pdp-dialog" class="pdp-dialog" closedby="any" aria-labelledby="pdp-title">
+    <div class="pdp-shell">
+      <button type="button" class="dialog-close-x" id="close-pdp-btn" aria-label="Close product details">&times;</button>
+
+      <div class="pdp-visual-col">
+        <div class="pdp-image-stage">
+          <img id="pdp-img" src="assets/sunroom-bag-espresso.jpg" alt="" width="1200" height="900">
+        </div>
+
+        <div class="pdp-sensory-panel">
+          <div class="roast-scale-block">
+            <div class="sensory-head">
+              <span>Roast Profile</span>
+              <strong id="pdp-roast-label">Medium-Light</strong>
+            </div>
+            <div class="roast-track" aria-hidden="true">
+              <span class="roast-marker" id="pdp-roast-marker"></span>
+            </div>
+            <div class="roast-ends"><span>Light</span><span>Medium</span><span>Dark</span></div>
+          </div>
+
+          <div class="flavor-meters" id="pdp-flavor-meters"></div>
+
+          <dl class="farm-ledger" id="pdp-farm-ledger"></dl>
+        </div>
+      </div>
+
+      <div class="pdp-buy-col">
+        <p class="pdp-origin-line" id="pdp-origin"></p>
+        <h2 id="pdp-title"></h2>
+        <p class="pdp-notes-text" id="pdp-notes"></p>
+        <p class="pdp-description" id="pdp-desc"></p>
+
+        <div class="pdp-price-bar">
+          <strong class="pdp-price-now" id="pdp-live-price"></strong>
+          <span class="pdp-price-was" id="pdp-was-price" hidden></span>
+        </div>
+
+        <div class="pdp-group">
+          <span class="pdp-label">Purchase Option</span>
+          <div class="purchase-mode-grid">
+            <label class="mode-radio-card">
+              <input type="radio" name="pdp-mode" value="once" checked>
+              <div>
+                <strong>One-time purchase</strong>
+                <span>Roasted to order</span>
+              </div>
+            </label>
+            <label class="mode-radio-card">
+              <input type="radio" name="pdp-mode" value="sub">
+              <div>
+                <strong>Subscribe &amp; Save 15%</strong>
+                <span>Cancel or pause anytime</span>
+              </div>
+            </label>
+          </div>
+
+          <div id="pdp-cadence-wrap" class="pdp-cadence-wrap" hidden>
+            <label for="pdp-cadence">Deliver every</label>
+            <select id="pdp-cadence">
+              <option value="Every 2 weeks">Every 2 weeks (Most popular)</option>
+              <option value="Every 4 weeks">Every 4 weeks</option>
+              <option value="Weekly">Weekly</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pdp-group">
+          <span class="pdp-label">Bag Size</span>
+          <div class="size-pills" id="pdp-size-pills" role="group" aria-label="Select bag weight">
+            <button type="button" class="size-pill" data-size="250g" aria-pressed="true">250g</button>
+            <button type="button" class="size-pill" data-size="500g" aria-pressed="false">500g</button>
+            <button type="button" class="size-pill" data-size="1kg" aria-pressed="false">1kg</button>
+          </div>
+        </div>
+
+        <div class="pdp-row-controls">
+          <div class="pdp-grind-field">
+            <label for="pdp-grind" class="pdp-label">Grind</label>
+            <select id="pdp-grind">
+              <option value="Whole Bean">Whole Bean</option>
+              <option value="V60 / Pour Over">V60 / Pour Over</option>
+              <option value="Espresso">Espresso</option>
+              <option value="Cafetiere">Cafetiere</option>
+              <option value="AeroPress">AeroPress</option>
+            </select>
+          </div>
+
+          <div class="pdp-qty-field">
+            <span class="pdp-label">Quantity</span>
+            <div class="qty-stepper">
+              <button type="button" id="pdp-qty-minus" aria-label="Decrease quantity">&minus;</button>
+              <span id="pdp-qty-val">1</span>
+              <button type="button" id="pdp-qty-plus" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-navy-solid pdp-add-cta" id="pdp-add-btn">Add to bag</button>
+
+        <details class="pdp-recipe-details">
+          <summary>Recommended Barista Brew Recipe</summary>
+          <p id="pdp-recipe-text"></p>
+        </details>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Slide-over Bag Drawer -->
+  <dialog id="bag-dialog" class="bag-dialog" closedby="any" aria-labelledby="bag-title">
+    <div class="bag-drawer-shell">
+      <div class="bag-header">
+        <div>
+          <h2 id="bag-title">Your Bag</h2>
+          <p class="bag-shipping-copy" id="bag-shipping-copy">Free UK shipping on orders over &pound;28</p>
+        </div>
+        <button type="button" class="dialog-close-x" id="close-bag-btn" aria-label="Close shopping bag">&times;</button>
+      </div>
+
+      <div class="shipping-progress-wrap" aria-hidden="true">
+        <div class="shipping-progress-bar" id="shipping-progress-bar"></div>
+      </div>
+
+      <div class="bag-scroll-body" id="bag-scroll-body">
+        <div id="bag-items" class="bag-items"></div>
+
+        <div class="bag-upsell" id="bag-upsell">
+          <div>
+            <strong>Add V60 Paper Filters (100 pack)</strong>
+            <span>Unbleached Japanese cone papers &middot; &pound;6.50</span>
+          </div>
+          <button type="button" class="upsell-add-btn" id="add-upsell-btn">+ Add &pound;6.50</button>
+        </div>
+      </div>
+
+      <div class="bag-footer">
+        <form id="promo-form" class="promo-row" novalidate>
+          <label for="promo-input" class="visually-hidden">Promo code</label>
+          <input id="promo-input" type="text" placeholder="Promo code (try MORNING10)" autocomplete="off">
+          <button type="submit">Apply</button>
+        </form>
+        <p id="promo-status" class="promo-status" role="status" aria-live="polite"></p>
+
+        <div class="bag-totals">
+          <div class="total-line"><span>Subtotal</span><span id="bag-subtotal">&pound;0.00</span></div>
+          <div class="total-line" id="bag-discount-line" hidden><span>Promo (MORNING10 &middot; 10%)</span><span id="bag-discount">&minus;&pound;0.00</span></div>
+          <div class="total-line"><span>UK Tracked Shipping</span><span id="bag-shipping">&pound;3.50</span></div>
+          <div class="total-line total-grand"><span>Estimated Total</span><strong id="bag-total">&pound;0.00</strong></div>
+        </div>
+
+        <button type="button" class="btn-navy-solid bag-checkout-btn" id="demo-checkout-btn">Complete Demo Order</button>
+        <p id="bag-checkout-confirmation" class="checkout-confirm" role="status" hidden></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio | Twoframe Studio</title>
+  <meta name="description" content="Selected websites, interactive demos, and event guides by Twoframe Studio. Open each project's live site.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfolio | Twoframe Studio">
+  <meta property="og:description" content="Selected websites, interactive demos, and digital event guides built by Twoframe Studio.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('twoframe_theme');
+      if (savedTheme && savedTheme !== 'paper') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=16">
+  <script src="portfolio-data.js?v=6" defer></script>
+  <script src="i18n.js?v=9" defer></script>
+  <script src="app.js?v=13" defer></script>
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" id="top">
+        <svg class="brand-mark" width="34" height="27" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+          <path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z" fill="currentColor"/>
+          <path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-wordmark"><strong>Twoframe</strong> <span>Studio</span></span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-label" data-i18n="nav.menu">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="portfolio.html" aria-current="page" data-i18n="nav.portfolio">Portfolio</a></li>
+          <li><a href="agencies/" data-i18n="nav.agencies">Agencies</a></li>
+          <li><a href="events/" data-i18n="nav.events">Events</a></li>
+          <li><a href="index.html#pricing" data-i18n="nav.pricing">Pricing</a></li>
+          <li><a href="index.html#studio" data-i18n="nav.studio">Studio</a></li>
+          <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="header-controls">
+          <div class="studio-deck" data-studio-deck>
+            <button type="button" class="studio-deck-trigger" id="studio-deck-trigger" aria-expanded="false" aria-controls="studio-deck-panel" aria-label="Theme and language preferences">
+              <svg class="deck-shutter-icon" width="22" height="18" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+                <path id="deck-shutter-a" class="shutter-a" d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z" fill="#0C0C0E"/>
+                <path id="deck-shutter-b" class="shutter-b" d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z" fill="#E8BC48"/>
+              </svg>
+              <span class="deck-theme-name" id="deck-theme-name">Chalk</span>
+              <span class="deck-sep" aria-hidden="true"></span>
+              <span class="deck-lang-slot" id="deck-lang-slot">EN</span>
+              <svg class="deck-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6.25L8 10.25L12 6.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="studio-deck-panel" id="studio-deck-panel" role="region" aria-label="Studio appearance and language" hidden>
+              <div class="deck-section">
+                <div class="deck-section-head">
+                  <span class="deck-section-title">Surface &amp; Ink</span>
+                  <span class="deck-section-hint">4 studio palettes</span>
+                </div>
+                <div class="specimen-grid" role="group" aria-label="Color theme">
+                  <button type="button" class="specimen-card" data-theme-choice="paper" aria-pressed="true">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Chalk</span> <span class="specimen-tone">Light</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="specimen-card" data-theme-choice="graphite" aria-pressed="false">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Obsidian</span> <span class="specimen-tone">Dark</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="specimen-card" data-theme-choice="cobalt" aria-pressed="false">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Swiss</span> <span class="specimen-tone">Red</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="specimen-card" data-theme-choice="forest" aria-pressed="false">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Forest</span> <span class="specimen-tone">Pine</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="deck-section">
+                <div class="deck-section-head">
+                  <span class="deck-section-title">Language</span>
+                  <span class="deck-section-hint">European editions</span>
+                </div>
+                <div class="lang-deck-grid" role="group" aria-label="Site language">
+                  <button type="button" class="lang-tile" data-lang-choice="en" aria-pressed="true"><span class="lang-tile-code">EN</span><span class="lang-tile-name">English</span></button>
+                  <button type="button" class="lang-tile" data-lang-choice="de" aria-pressed="false"><span class="lang-tile-code">DE</span><span class="lang-tile-name">Deutsch</span></button>
+                  <button type="button" class="lang-tile" data-lang-choice="fr" aria-pressed="false"><span class="lang-tile-code">FR</span><span class="lang-tile-name">Français</span></button>
+                  <button type="button" class="lang-tile" data-lang-choice="es" aria-pressed="false"><span class="lang-tile-code">ES</span><span class="lang-tile-name">Español</span></button>
+                  <button type="button" class="lang-tile" data-lang-choice="it" aria-pressed="false"><span class="lang-tile-code">IT</span><span class="lang-tile-name">Italiano</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="portfolio-hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-primary">
+            <h1 id="main-heading" tabindex="-1" data-i18n="portfolio.title">Portfolio</h1>
+            <p class="hero-lead" data-i18n="portfolio.lead">Interactive websites and event guides by Twoframe Studio.</p>
+          </div>
+
+          <div class="hero-secondary">
+            <p class="hero-description" data-i18n="portfolio.desc">
+              Open each live site in a new tab. Some projects also include desktop and mobile previews here.
+            </p>
+            <div class="hero-actions">
+              <a href="index.html#pricing" class="editorial-link" data-i18n="hero.ctaPricing">Pricing &amp; packages &darr;</a>
+              <a href="index.html#contact" class="editorial-link" data-i18n="portfolio.calloutBrief">Send a project request &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <aside class="ai-concept-notice" role="note">
+          <strong data-i18n="work.aiNoticeTitle">Baseline Concept Demos &middot; AI Imagery</strong>
+          <p data-i18n="work.aiNoticeBody">
+            These demos show only a minimum baseline scope, and all photography was generated with AI for concept presentation. Your live website can include everything you want: any pages, custom logic, integrations, and your real photography.
+          </p>
+        </aside>
+
+        <div class="portfolio-controls">
+          <div class="filter-group" role="group" aria-label="Filter portfolio builds">
+            <button type="button" class="filter-btn" data-portfolio-filter="all" aria-pressed="true" data-i18n="portfolio.filterAll">All</button>
+            <button type="button" class="filter-btn" data-portfolio-filter="brands" aria-pressed="false" data-i18n="portfolio.filterBrands">Brands &amp; Agencies</button>
+            <button type="button" class="filter-btn" data-portfolio-filter="events" aria-pressed="false" data-i18n="portfolio.filterEvents">Events &amp; Festivals</button>
+          </div>
+          <p class="filter-status" id="portfolio-count"></p>
+        </div>
+
+        <div class="portfolio-showcase-list" id="portfolio-list"></div>
+      </div>
+    </section>
+
+    <section class="portfolio-callout">
+      <div class="container callout-inner">
+        <div>
+          <h2 data-i18n="portfolio.calloutTitle">Need custom features beyond these baseline demos?</h2>
+          <p data-i18n="portfolio.calloutDesc">Every demo shows only our starting minimum. Tell us everything you want on your site or mobile app and we will quote a fixed USD price within one business day.</p>
+        </div>
+        <div class="callout-actions">
+          <a href="index.html#pricing" class="callout-link-secondary" data-i18n="portfolio.calloutReview">Review pricing</a>
+          <a href="index.html#contact" class="callout-link-primary" data-i18n="portfolio.calloutBrief">Send a project request &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <svg class="footer-mark" width="24" height="19" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+          <path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z" fill="currentColor"/>
+          <path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z" fill="currentColor"/>
+        </svg>
+        <span>&copy; 2026 Twoframe Studio</span>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <span>Two minds. One vision.</span>
+      </div>
+      <nav aria-label="Footer" class="footer-nav">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="portfolio.html" aria-current="page" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="index.html#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#top" data-i18n="nav.backTop">Back to top &uarr;</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="preview-dialog" class="preview-dialog" closedby="any" aria-labelledby="preview-dialog-title">
+    <div class="preview-dialog-shell">
+      <div class="preview-dialog-header">
+        <div class="preview-title-group">
+          <h1 id="preview-dialog-title" class="preview-dialog-title"></h1>
+        </div>
+
+        <div class="preview-toolbar">
+          <div class="viewport-switch" role="group" aria-label="Preview viewport width">
+            <button type="button" class="viewport-btn" data-viewport="desktop" aria-pressed="true" data-i18n="modal.desktop">Desktop</button>
+            <button type="button" class="viewport-btn" data-viewport="mobile" aria-pressed="false" data-i18n="modal.mobile">Mobile 390px</button>
+          </div>
+          <a id="preview-open-tab" class="preview-external-link" href="demos/" target="_blank" rel="noopener noreferrer" data-i18n="modal.openTab">
+            Open in new tab &#8599;
+          </a>
+          <form method="dialog">
+            <button type="submit" class="dialog-close-btn" aria-label="Close site preview" autofocus data-i18n="modal.close">Close &times;</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="preview-stage" data-viewport="desktop">
+        <div class="preview-frame-wrap">
+          <iframe id="preview-iframe" class="preview-iframe" title="Live website preview" src="about:blank"></iframe>
+        </div>
+      </div>
+
+      <div class="preview-dialog-footer">
+        <span id="preview-dialog-price" class="preview-price-note"></span>
+        <a id="preview-inquire-link" class="case-inquire-btn" href="index.html#contact" data-i18n="modal.askSimilar">Ask about a similar build &rarr;</a>
+      </div>
+    </div>
+  </dialog>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="index.html" class="mobile-dock-item">
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+      </span>
+      <span class="mobile-dock-label" data-i18n="nav.home">Home</span>
+    </a>
+    <a href="portfolio.html" class="mobile-dock-item" aria-current="page" data-dock-primary>
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+      </span>
+      <span class="mobile-dock-label" data-i18n="nav.portfolio">Portfolio</span>
+    </a>
+    <a href="agencies/" class="mobile-dock-item">
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17.5 12 22l9-4.5"/></svg>
+      </span>
+      <span class="mobile-dock-label" data-i18n="nav.agencies">Agencies</span>
+    </a>
+    <a href="events/" class="mobile-dock-item">
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+      </span>
+      <span class="mobile-dock-label" data-i18n="nav.events">Events</span>
+    </a>
+    <a href="index.html#contact" class="mobile-dock-item">
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+      </span>
+      <span class="mobile-dock-label" data-i18n="nav.contact">Contact</span>
+    </a>
+  </nav>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

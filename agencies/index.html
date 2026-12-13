@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Development for Creative Agencies | Twoframe Studio</title>
+  <meta name="description" content="White-label web development for creative agencies and independent designers. See Sunroom and MONO-02, compare contractor rates and start with a paid trial from $79.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Web Development for Creative Agencies | Twoframe Studio">
+  <meta property="og:description" content="Figma handoff, launch pages, interactive features and site updates. Start with a small paid trial from $79.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('twoframe_theme');
+      if (savedTheme && savedTheme !== 'paper') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=16">
+  <link rel="stylesheet" href="../services.css?v=4">
+  <script src="../i18n.js?v=9" defer></script>
+  <script src="../app.js?v=13" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner service-header">
+      <a href="../index.html" class="brand-link" id="top">
+        <svg class="brand-mark" width="34" height="27" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+          <path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z" fill="currentColor"/>
+          <path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-wordmark"><strong>Twoframe</strong> <span>Studio</span></span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav service-navigation" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../portfolio.html">Portfolio</a></li>
+          <li><a href="index.html" aria-current="page">Agencies</a></li>
+          <li><a href="../events/">Events</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="header-controls">
+          <div class="studio-deck" data-studio-deck>
+            <button type="button" class="studio-deck-trigger" id="studio-deck-trigger" aria-expanded="false" aria-controls="studio-deck-panel" aria-label="Color theme preferences">
+              <svg class="deck-shutter-icon" width="22" height="18" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+                <path id="deck-shutter-a" class="shutter-a" d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z" fill="#0C0C0E"/>
+                <path id="deck-shutter-b" class="shutter-b" d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z" fill="#E8BC48"/>
+              </svg>
+              <span class="deck-theme-name" id="deck-theme-name">Chalk</span>
+              <svg class="deck-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6.25L8 10.25L12 6.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="studio-deck-panel" id="studio-deck-panel" role="region" aria-label="Studio appearance" hidden>
+              <div class="deck-section">
+                <div class="deck-section-head">
+                  <span class="deck-section-title">Surface &amp; Ink</span>
+                  <span class="deck-section-hint">4 studio palettes</span>
+                </div>
+                <div class="specimen-grid" role="group" aria-label="Color theme">
+                  <button type="button" class="specimen-card" data-theme-choice="paper" aria-pressed="true">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Chalk</span> <span class="specimen-tone">Light</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="specimen-card" data-theme-choice="graphite" aria-pressed="false">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Obsidian</span> <span class="specimen-tone">Dark</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="specimen-card" data-theme-choice="cobalt" aria-pressed="false">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Swiss</span> <span class="specimen-tone">Red</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="specimen-card" data-theme-choice="forest" aria-pressed="false">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Forest</span> <span class="specimen-tone">Pine</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section-block service-hero" aria-labelledby="agency-title">
+      <div class="container service-hero-grid">
+        <div class="service-hero-copy">
+          <p class="service-context">For creative agencies and independent designers</p>
+          <h1 id="agency-title">Your development partner.</h1>
+          <p>Send us your Figma file or brief. We build launch pages, responsive websites and interactive features. We can work under your brand on individual projects or as an ongoing development partner.</p>
+          <div class="service-actions">
+            <a class="service-button service-button-primary" href="#contact">Start with a paid trial</a>
+            <a class="service-button" href="#rates">See agency rates</a>
+          </div>
+        </div>
+        <img class="service-hero-image" src="mono-desk.webp" width="1080" height="608" alt="The MONO-02 desktop synthesizer on a workbench" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section-block" id="demos" aria-labelledby="demos-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="demos-title">Live demos</h2>
+          <p class="section-note">Two concept projects show how we build storefronts and interactive product launches.</p>
+        </div>
+        <div class="service-demo-grid">
+          <article class="service-demo">
+            <a class="service-demo-cover" href="../demos/coffee-brand/" tabindex="-1" aria-hidden="true">
+              <img src="../demos/coffee-brand/preview.jpg?v=4" alt="" loading="lazy">
+            </a>
+            <div class="service-demo-copy">
+              <p class="service-context">Brand storefront</p>
+              <h3>Sunroom Coffee Co.</h3>
+              <p>Explore a coffee storefront with product details, a brew calculator and a shopping bag.</p>
+              <a class="service-button" href="../demos/coffee-brand/" aria-label="Open the Sunroom live demo">Open live demo</a>
+            </div>
+          </article>
+          <article class="service-demo">
+            <a class="service-demo-cover" href="../demos/product-promo/" tabindex="-1" aria-hidden="true">
+              <img src="../demos/product-promo/preview.jpg?v=4" alt="" loading="lazy">
+            </a>
+            <div class="service-demo-copy">
+              <p class="service-context">Interactive product launch</p>
+              <h3>MONO-02 Desktop Synth</h3>
+              <p>Play the synth in the browser, explore how it works and configure the finish and add-ons.</p>
+              <a class="service-button" href="../demos/product-promo/" aria-label="Open the MONO-02 live demo">Open live demo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block service-pricing" id="rates" aria-labelledby="rates-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="rates-title">Agency rates</h2>
+          <p class="section-note">Starting prices in USD. Select any deliverable to pre-fill the request form below.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="rate-table" aria-labelledby="rates-title">
+            <thead>
+              <tr>
+                <th scope="col">Deliverable</th>
+                <th scope="col">Typical scope</th>
+                <th scope="col">Starting rate</th>
+                <th scope="col"><span class="visually-hidden">Select deliverable</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Small website updates</th>
+                <td>Layout, responsive or accessibility fixes on an existing site</td>
+                <td class="mono-num">From $79</td>
+                <td class="table-action-cell">
+                  <button type="button" class="row-add-btn service-rate-select-btn" data-select-scope="Small website updates (From $79)" data-select-type="Paid trial ($79+)">+ Select</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Interactive features</th>
+                <td>A calculator, filter, configurator or animation</td>
+                <td class="mono-num">From $149</td>
+                <td class="table-action-cell">
+                  <button type="button" class="row-add-btn service-rate-select-btn" data-select-scope="Interactive features (From $149)" data-select-type="Interactive feature">+ Select</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Landing page development</th>
+                <td>Build a responsive landing page from your Figma design</td>
+                <td class="mono-num">From $249</td>
+                <td class="table-action-cell">
+                  <button type="button" class="row-add-btn service-rate-select-btn" data-select-scope="Landing page development (From $249)" data-select-type="Figma to code">+ Select</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Landing page with design</th>
+                <td>Design and build a page around your offer</td>
+                <td class="mono-num">From $349</td>
+                <td class="table-action-cell">
+                  <button type="button" class="row-add-btn service-rate-select-btn" data-select-scope="Landing page with design (From $349)" data-select-type="Figma to code">+ Select</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Creative promotional website</th>
+                <td>A product or campaign launch with interactive details</td>
+                <td class="mono-num">From $499</td>
+                <td class="table-action-cell">
+                  <button type="button" class="row-add-btn service-rate-select-btn" data-select-scope="Creative promotional website (From $499)" data-select-type="Interactive feature">+ Select</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Multi-page website</th>
+                <td>A responsive brand or campaign site with multiple pages</td>
+                <td class="mono-num">From $599</td>
+                <td class="table-action-cell">
+                  <button type="button" class="row-add-btn service-rate-select-btn" data-select-scope="Multi-page website (From $599)" data-select-type="Figma to code">+ Select</button>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Monthly support</th>
+                <td>Ongoing updates and agreed improvements</td>
+                <td class="mono-num">From $199/month</td>
+                <td class="table-action-cell">
+                  <button type="button" class="row-add-btn service-rate-select-btn" data-select-scope="Monthly support (From $199/month)" data-select-type="Ongoing partner">+ Select</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contact" aria-labelledby="trial-title">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="service-context">Paid trial from $79</p>
+            <h2 id="trial-title">Start with one small task.</h2>
+            <p class="contact-copy">
+              Send a fix, one design section or a small feature to see how we work before committing to a longer partnership. Replies within one business day.
+            </p>
+            <ul class="service-trial-includes">
+              <li>Fixed scope</li>
+              <li>Live preview</li>
+              <li>Two revision rounds</li>
+              <li>Source code handover</li>
+            </ul>
+
+            <div class="direct-email-block">
+              <span class="direct-email-label">Direct email</span>
+              <div class="direct-email-row">
+                <a href="mailto:hello@twoframe.studio?subject=Agency%20project" class="direct-email-link">hello@twoframe.studio</a>
+                <button type="button" class="copy-email-btn" id="copy-email-btn">Copy email</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap">
+            <form id="brief-form" class="brief-form" data-inquiry-form data-form-context="agency" novalidate>
+              <div class="field-row">
+                <label for="client-name">Your name</label>
+                <input id="client-name" name="name" type="text" autocomplete="name" required>
+                <span class="field-error" id="error-name" hidden></span>
+              </div>
+
+              <div class="field-row">
+                <label for="client-email">Work email</label>
+                <input id="client-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+                <span class="field-error" id="error-email" hidden></span>
+              </div>
+
+              <fieldset class="choice-fieldset">
+                <legend class="choice-legend">Engagement type</legend>
+                <div class="choice-radio-grid">
+                  <label class="choice-radio-option">
+                    <input type="radio" name="type" value="Paid trial ($79+)" checked>
+                    <span>Paid trial ($79+)</span>
+                  </label>
+                  <label class="choice-radio-option">
+                    <input type="radio" name="type" value="Figma to code">
+                    <span>Figma to code</span>
+                  </label>
+                  <label class="choice-radio-option">
+                    <input type="radio" name="type" value="Interactive feature">
+                    <span>Interactive feature</span>
+                  </label>
+                  <label class="choice-radio-option">
+                    <input type="radio" name="type" value="Ongoing partner">
+                    <span>Ongoing partner</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field-row">
+                <label for="client-scope">Scope, Figma link, or site URL</label>
+                <input id="client-scope" name="scope" type="text" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="e.g. Landing page from Figma, or https://figma.com/...">
+              </div>
+
+              <div class="field-row">
+                <label for="client-notes">Project details</label>
+                <span id="notes-hint" class="field-hint">Share the deliverable, target launch window, or white-label workflow requirements.</span>
+                <textarea id="client-notes" name="notes" rows="4" minlength="10" maxlength="2000" aria-describedby="notes-hint" required></textarea>
+                <span class="field-error" id="error-notes" hidden></span>
+              </div>
+
+              <button type="submit" class="submit-btn" id="brief-submit-btn">Send agency request</button>
+            </form>
+
+            <div id="brief-confirmation" class="brief-confirmation" hidden tabindex="-1">
+              <div class="brief-confirm-head">
+                <span class="brief-confirm-badge">&#10003; Saved</span>
+                <span class="brief-ref-id" id="brief-ref-id">#TF-2401</span>
+              </div>
+              <h3 class="brief-output-title">Agency brief recorded for hello@twoframe.studio</h3>
+              <p class="brief-output-note">
+                Your details are logged below. We reply to agency briefs within one business day, or you can send them directly from your email app.
+              </p>
+              <div class="brief-sent-meta" id="brief-sent-meta"></div>
+              <div class="brief-output-actions">
+                <button type="button" id="brief-reset-btn" class="brief-action-secondary">Send another request</button>
+                <a href="mailto:hello@twoframe.studio?subject=Agency%20project" id="brief-mailto-fallback" class="brief-fallback-link">Email hello@twoframe.studio directly &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <svg class="footer-mark" width="24" height="19" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+          <path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z" fill="currentColor"/>
+          <path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z" fill="currentColor"/>
+        </svg>
+        <span>&copy; 2026 Twoframe Studio</span>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../portfolio.html">Portfolio</a>
+        <a href="../events/">Events</a>
+        <a href="#rates">Rates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="../index.html" class="mobile-dock-item">
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+      </span>
+      <span class="mobile-dock-label">Home</span>
+    </a>
+    <a href="../portfolio.html" class="mobile-dock-item">
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+      </span>
+      <span class="mobile-dock-label">Portfolio</span>
+    </a>
+    <a href="index.html" class="mobile-dock-item" aria-current="page" data-dock-primary>
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17.5 12 22l9-4.5"/></svg>
+      </span>
+      <span class="mobile-dock-label">Agencies</span>
+    </a>
+    <a href="../events/" class="mobile-dock-item">
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+      </span>
+      <span class="mobile-dock-label">Events</span>
+    </a>
+    <a href="#contact" class="mobile-dock-item" data-dock-contact>
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+      </span>
+      <span class="mobile-dock-label">Contact</span>
+    </a>
+  </nav>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northprint '27 | Manchester Art Book, Print &amp; Risograph Fair</title>
+  <meta name="description" content="Official exhibitor directory, interactive architectural hall floorplan, live riso demo schedule, and personal walking route for Northprint '27 at Mayfield Depot, Manchester.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="tf-preview-strip" id="tf-demo-pill">
+    <span>Twoframe Studio &middot; Concept Demo</span>
+    <a href="../../portfolio.html">&larr; Back to Portfolio</a>
+  </div>
+  <a href="#workspace-heading" class="skip-link visually-hidden">Skip to directory workspace</a>
+
+  <!-- Mobile Top Chrome (< 1024px) -->
+  <header class="mobile-masthead">
+    <div class="mobile-masthead-top">
+      <div class="mobile-brand-block">
+        <span class="fair-title-sm">NORTHPRINT '27</span>
+        <span class="fair-meta-sm">16–18 Oct &middot; Mayfield Depot</span>
+      </div>
+      <div class="mobile-masthead-actions">
+        <button type="button" class="btn-rail-outline" id="open-mobile-filters-btn" aria-haspopup="dialog">
+          Filters <span class="filter-active-dot" id="mobile-filter-dot" hidden></span>
+        </button>
+        <button type="button" class="btn-route-pill" id="mobile-route-btn" aria-haspopup="dialog">
+          Route <span class="route-count-pill" id="mobile-route-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-view-tabs" aria-label="Workspace sections">
+      <button type="button" class="mob-tab-btn" data-view-target="grid" aria-pressed="true">Exhibitors</button>
+      <button type="button" class="mob-tab-btn" data-view-target="index" aria-pressed="false">Index</button>
+      <button type="button" class="mob-tab-btn" data-view-target="floorplan" aria-pressed="false">Floorplan</button>
+      <button type="button" class="mob-tab-btn" data-view-target="programme" aria-pressed="false">Programme</button>
+    </nav>
+  </header>
+
+  <div class="fair-shell">
+    <!-- Persistent Left Rail (Desktop >= 1024px) -->
+    <aside class="fair-rail" aria-label="Fair navigation and directory filters">
+      <div class="rail-masthead">
+        <a href="#workspace-heading" class="rail-wordmark">NORTHPRINT <em>'27</em></a>
+        <p class="rail-subtitle">Manchester Art Book &amp; Print Fair</p>
+        <p class="rail-stamp">16–18 OCT 2027 &middot; MAYFIELD DEPOT</p>
+      </div>
+
+      <nav class="rail-nav" aria-label="Fair directory views">
+        <button type="button" class="rail-nav-btn" data-view-target="grid" aria-pressed="true">
+          <span>Exhibitors</span>
+          <span class="rail-badge" id="nav-count-exhibitors">24</span>
+        </button>
+        <button type="button" class="rail-nav-btn" data-view-target="index" aria-pressed="false">
+          <span>Catalog Index</span>
+          <span class="rail-code">A–Z</span>
+        </button>
+        <button type="button" class="rail-nav-btn" data-view-target="floorplan" aria-pressed="false">
+          <span>Hall Floorplan</span>
+          <span class="rail-code">H1–H2</span>
+        </button>
+        <button type="button" class="rail-nav-btn" data-view-target="programme" aria-pressed="false">
+          <span>Programme &amp; Sponsors</span>
+          <span class="rail-code">LIVE</span>
+        </button>
+      </nav>
+
+      <div class="rail-filters" id="desktop-filter-root">
+        <div class="rail-filter-group">
+          <label for="search-input" class="rail-group-label">Search Directory</label>
+          <div class="rail-search-box">
+            <input id="search-input" type="search" placeholder="Maker, booth (B04), city..." autocomplete="off">
+            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+          </div>
+        </div>
+
+        <div class="rail-filter-group">
+          <span class="rail-group-label">Depot Hall</span>
+          <div class="hall-radio-stack" role="group" aria-label="Filter by depot hall">
+            <button type="button" class="rail-pill-btn" data-hall="all" aria-pressed="true">All Halls</button>
+            <button type="button" class="rail-pill-btn" data-hall="hall-1" aria-pressed="false">Hall 1: Print Shed</button>
+            <button type="button" class="rail-pill-btn" data-hall="hall-2" aria-pressed="false">Hall 2: Foundry</button>
+          </div>
+        </div>
+
+        <div class="rail-filter-group">
+          <span class="rail-group-label">Disciplines</span>
+          <div class="discipline-list" id="desktop-discipline-list" role="group" aria-label="Filter by exhibitor discipline"></div>
+        </div>
+
+        <div class="rail-filter-group">
+          <span class="rail-group-label">Attending Day</span>
+          <div class="day-mini-row" role="group" aria-label="Filter by attending day">
+            <button type="button" class="day-chip" data-day="all" aria-pressed="true">Any</button>
+            <button type="button" class="day-chip" data-day="Fri" aria-pressed="false">Fri</button>
+            <button type="button" class="day-chip" data-day="Sat" aria-pressed="false">Sat</button>
+            <button type="button" class="day-chip" data-day="Sun" aria-pressed="false">Sun</button>
+          </div>
+        </div>
+
+        <label class="rail-checkbox-row">
+          <input type="checkbox" id="live-only-checkbox">
+          <span>Live demos &amp; signings only</span>
+        </label>
+
+        <button type="button" class="rail-reset-btn" id="reset-filters-btn">Clear all filters</button>
+      </div>
+
+      <div class="rail-footer-sticky">
+        <button type="button" class="btn-route-rail" id="open-route-btn" aria-haspopup="dialog">
+          <span>My Walking Route</span>
+          <span class="route-count-pill" id="route-count">0</span>
+        </button>
+        <p class="rail-hours-note">Fri 12:00–20:00 &middot; Sat–Sun 10:00–18:00 &middot; Free Entry</p>
+      </div>
+    </aside>
+
+    <!-- Main Fair Workspace -->
+    <main class="fair-workspace" id="main-content">
+      <div class="context-strip">
+        <img
+          src="assets/expo-hall.jpg"
+          alt="Daylit industrial hall with birch display tables lined with risograph zines, independent art books, and ceramics"
+          width="1408"
+          height="792">
+        <div class="context-overlay">
+          <div class="context-caption">
+            <h1 id="workspace-heading" tabindex="-1">Northprint Fair Directory</h1>
+            <p>Mayfield Depot &middot; Hall 1 (Print Shed) &amp; Hall 2 (Foundry) &middot; 24 Independent Presses &middot; Free Entry Fri–Sun</p>
+          </div>
+          <div class="context-status-bar">
+            <span id="results-summary" aria-live="polite">Showing 24 of 24 exhibitors</span>
+            <select id="sort-select" aria-label="Sort exhibitors">
+              <option value="booth">Sort: Booth A01–D06</option>
+              <option value="name">Sort: Name A–Z</option>
+              <option value="city">Sort: City</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- View 1: Risograph Specimen Card Grid -->
+      <section id="view-grid" class="workspace-panel" aria-label="Exhibitor specimen cards">
+        <div id="specimen-grid" class="specimen-grid"></div>
+        <div id="empty-state" class="empty-workspace" hidden>
+          <p>No makers match your active combination of hall, discipline, and search filters.</p>
+          <button type="button" class="btn-ink-solid" id="empty-reset-btn">Reset directory filters</button>
+        </div>
+      </section>
+
+      <!-- View 2: Sortable Catalog Index -->
+      <section id="view-index" class="workspace-panel" aria-label="Catalog index directory" hidden>
+        <div class="index-frame">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th scope="col">Booth</th>
+                <th scope="col">Maker / Press</th>
+                <th scope="col">Discipline</th>
+                <th scope="col">City</th>
+                <th scope="col">Fair Release / Note</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="index-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- View 3: Interactive Architectural Hall Floorplan -->
+      <section id="view-floorplan" class="workspace-panel" aria-label="Interactive hall floorplan" hidden>
+        <div class="floorplan-header">
+          <div>
+            <h2>Mayfield Depot Architectural Floorplan</h2>
+            <p>Click any booth block to inspect the maker or add it to your walking route. Active search filters dim non-matching booths automatically.</p>
+          </div>
+          <div class="floorplan-legend">
+            <span><i class="leg-match"></i> Matching booth</span>
+            <span><i class="leg-saved"></i> Saved in Route</span>
+            <span><i class="leg-active"></i> Selected</span>
+          </div>
+        </div>
+
+        <div class="floorplan-grid">
+          <div class="blueprint-board">
+            <div class="hall-wing">
+              <div class="wing-head">
+                <strong>HALL 1: PRINT SHED</strong>
+                <span>Risograph, Zines &amp; Printmakers (A01–B06)</span>
+              </div>
+              <div class="booth-matrix" id="floorplan-hall-1"></div>
+            </div>
+
+            <div class="courtyard-spine">
+              <div class="spine-zone"><strong>MAIN ENTRANCE</strong><span>Ticketless Desk &amp; Map Pick-up</span></div>
+              <div class="spine-zone"><strong>CENTRAL COURTYARD</strong><span>Espresso Bar &amp; Step-Free Restrooms</span></div>
+              <div class="spine-zone"><strong>RISO DEMO STAGE</strong><span>Hourly Colour Separation Press Demos</span></div>
+            </div>
+
+            <div class="hall-wing">
+              <div class="wing-head">
+                <strong>HALL 2: FOUNDRY</strong>
+                <span>Art Books, Ceramics, Type &amp; Kitchen (C01–D06)</span>
+              </div>
+              <div class="booth-matrix" id="floorplan-hall-2"></div>
+            </div>
+          </div>
+
+          <aside class="booth-inspector" id="booth-inspector" aria-live="polite">
+            <p class="inspector-kicker">Selected Booth</p>
+            <h3 id="insp-name">Select a booth on the map</h3>
+            <p id="insp-meta" class="inspector-meta">Click A01–B06 or C01–D06 to inspect location and fair highlights.</p>
+            <p id="insp-copy" class="inspector-copy"></p>
+            <div class="inspector-actions" id="insp-actions" hidden>
+              <button type="button" class="btn-ink-solid" id="insp-dossier-btn">Open Dossier</button>
+              <button type="button" class="btn-rail-outline" id="insp-route-btn">+ Add to Route</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- View 4: Live Programme, Visiting Info & Sponsors -->
+      <section id="view-programme" class="workspace-panel" aria-label="Programme, visiting info and partners" hidden>
+        <div class="programme-layout">
+          <div class="prog-column">
+            <div class="prog-block-head">
+              <h2>Live Press Demos &amp; Courtyard Talks</h2>
+              <p>Free drop-in demonstrations running inside Hall 1 and at maker booths across all three fair days.</p>
+            </div>
+            <div id="live-programme-list" class="live-events-list"></div>
+          </div>
+
+          <div class="prog-sidebar-col">
+            <div class="info-card">
+              <h3>Visiting Mayfield Depot</h3>
+              <dl class="visit-ledger">
+                <div><dt>Address</dt><dd>Baring Street, Manchester M1 2PY</dd></div>
+                <div><dt>Tram &amp; Rail</dt><dd>3 min walk from Manchester Piccadilly</dd></div>
+                <div><dt>Hours</dt><dd>Fri 12:00–20:00 &middot; Sat &amp; Sun 10:00–18:00</dd></div>
+                <div><dt>Accessibility</dt><dd>Step-free ground floor halls, tactile braille fair map at Entrance Desk</dd></div>
+              </dl>
+            </div>
+
+            <div class="sponsors-card">
+              <h3>Fair Partners &amp; Print Sponsors</h3>
+              <p class="sponsors-intro">Supported by independent paper mills, print workshops, and cultural institutions across the North.</p>
+              <div class="sponsor-tier">
+                <span>Official Paper Mill Partner</span>
+                <strong>G.F Smith Colorplan &amp; Munken Print Stock</strong>
+              </div>
+              <div class="sponsor-tier">
+                <span>Risograph Drum Partner</span>
+                <strong>Riso UK &middot; Manchester Print Coop</strong>
+              </div>
+              <div class="sponsor-tier">
+                <span>Hospitality &amp; Cultural Partners</span>
+                <strong>Idle Hands Baking &middot; Whitworth Cultural Fund &middot; Salford Art Press</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Filter Sheet (< 1024px) -->
+  <dialog id="mobile-filters-dialog" class="sheet-dialog" closedby="any" aria-labelledby="mob-filters-title">
+    <div class="sheet-shell">
+      <div class="sheet-head">
+        <h2 id="mob-filters-title">Filter Exhibitors</h2>
+        <button type="button" class="dialog-close-x" id="close-mobile-filters-btn" aria-label="Close filters">&times;</button>
+      </div>
+      <div class="sheet-body" id="mobile-filter-body">
+        <div class="rail-filter-group">
+          <label for="mob-search-input" class="rail-group-label">Search</label>
+          <input id="mob-search-input" class="mob-input" type="search" placeholder="Maker, booth B04, city...">
+        </div>
+        <div class="rail-filter-group">
+          <span class="rail-group-label">Hall</span>
+          <div class="hall-radio-stack" id="mob-hall-group">
+            <button type="button" class="rail-pill-btn" data-mob-hall="all" aria-pressed="true">All Halls</button>
+            <button type="button" class="rail-pill-btn" data-mob-hall="hall-1" aria-pressed="false">Hall 1: Print Shed</button>
+            <button type="button" class="rail-pill-btn" data-mob-hall="hall-2" aria-pressed="false">Hall 2: Foundry</button>
+          </div>
+        </div>
+        <div class="rail-filter-group">
+          <span class="rail-group-label">Discipline</span>
+          <div class="discipline-list" id="mob-discipline-list"></div>
+        </div>
+        <div class="rail-filter-group">
+          <span class="rail-group-label">Day Attending</span>
+          <div class="day-mini-row" id="mob-day-group">
+            <button type="button" class="day-chip" data-mob-day="all" aria-pressed="true">Any</button>
+            <button type="button" class="day-chip" data-mob-day="Fri" aria-pressed="false">Fri</button>
+            <button type="button" class="day-chip" data-mob-day="Sat" aria-pressed="false">Sat</button>
+            <button type="button" class="day-chip" data-mob-day="Sun" aria-pressed="false">Sun</button>
+          </div>
+        </div>
+        <label class="rail-checkbox-row">
+          <input type="checkbox" id="mob-live-only">
+          <span>Live demos &amp; signings only</span>
+        </label>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="rail-reset-btn" id="mob-reset-btn">Reset</button>
+        <button type="button" class="btn-ink-solid" id="mob-apply-btn">Show results</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Exhibitor Dossier Modal -->
+  <dialog id="exhibitor-dialog" class="dossier-dialog" closedby="any" aria-labelledby="dossier-name">
+    <div class="dossier-shell">
+      <button type="button" class="dialog-close-x" id="close-dossier-btn" aria-label="Close exhibitor dossier">&times;</button>
+      <div class="dossier-art-wrap" id="dossier-art"></div>
+      <div class="dossier-body">
+        <div class="dossier-badges">
+          <span class="booth-stamp-lg" id="dossier-booth">A01</span>
+          <span class="dossier-hall-tag" id="dossier-hall"></span>
+        </div>
+        <h2 id="dossier-name"></h2>
+        <p class="dossier-sub" id="dossier-sub"></p>
+        <p class="dossier-bio" id="dossier-bio"></p>
+
+        <div class="dossier-callout">
+          <strong>Fair Edition Launch</strong>
+          <p id="dossier-special"></p>
+        </div>
+
+        <div class="dossier-callout dossier-callout-live" id="dossier-live-box" hidden>
+          <strong>Live Session</strong>
+          <p id="dossier-live-text"></p>
+        </div>
+
+        <div class="dossier-meta-line">
+          <span id="dossier-days"></span>
+          <span id="dossier-handle" class="mono-span"></span>
+        </div>
+
+        <div class="dossier-actions">
+          <button type="button" class="btn-ink-solid" id="dossier-route-btn">Add to Walking Route</button>
+          <button type="button" class="btn-rail-outline" id="dossier-locate-btn">Locate Booth on Floorplan</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Smart Walking Route Drawer -->
+  <dialog id="route-dialog" class="route-dialog" closedby="any" aria-labelledby="route-title">
+    <div class="route-shell">
+      <div class="route-head">
+        <div>
+          <h2 id="route-title">My Walking Route</h2>
+          <p class="route-sub" id="route-estimate">Save tables across Hall 1 &amp; Hall 2 for a sequential floorplan loop.</p>
+        </div>
+        <button type="button" class="dialog-close-x" id="close-route-btn" aria-label="Close route drawer">&times;</button>
+      </div>
+
+      <div class="route-scroll" id="route-list-container"></div>
+
+      <div class="route-foot">
+        <button type="button" class="btn-rail-outline" id="copy-route-btn">Copy route list</button>
+        <button type="button" class="rail-reset-btn" id="clear-route-btn">Clear route</button>
+        <p id="route-copy-status" class="route-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

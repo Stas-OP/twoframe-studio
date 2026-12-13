@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twoframe Studio | Web Development for Agencies, Brands &amp; Events</title>
+  <meta name="description" content="Twoframe Studio builds websites and interactive experiences for creative agencies, brands and events. Explore development services, live demos and event guide packages.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Twoframe Studio | Web Development for Agencies, Brands &amp; Events">
+  <meta property="og:description" content="We build modern websites and interactive digital experiences for creative agencies, brands and events. Fixed pricing, direct communication, and small paid trials.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('twoframe_theme');
+      if (savedTheme && savedTheme !== 'paper') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=16">
+  <script src="portfolio-data.js?v=6" defer></script>
+  <script src="i18n.js?v=9" defer></script>
+  <script src="app.js?v=13" defer></script>
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" id="top">
+        <svg class="brand-mark" width="34" height="27" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+          <path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z" fill="currentColor"/>
+          <path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-wordmark"><strong>Twoframe</strong> <span>Studio</span></span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-label" data-i18n="nav.menu">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a></li>
+          <li><a href="agencies/" data-i18n="nav.agencies">Agencies</a></li>
+          <li><a href="events/" data-i18n="nav.events">Events</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+          <li><a href="#studio" data-i18n="nav.studio">Studio</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="header-controls">
+          <div class="studio-deck" data-studio-deck>
+            <button type="button" class="studio-deck-trigger" id="studio-deck-trigger" aria-expanded="false" aria-controls="studio-deck-panel" aria-label="Theme and language preferences">
+              <svg class="deck-shutter-icon" width="22" height="18" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+                <path id="deck-shutter-a" class="shutter-a" d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z" fill="#0C0C0E"/>
+                <path id="deck-shutter-b" class="shutter-b" d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z" fill="#E8BC48"/>
+              </svg>
+              <span class="deck-theme-name" id="deck-theme-name">Chalk</span>
+              <span class="deck-sep" aria-hidden="true"></span>
+              <span class="deck-lang-slot" id="deck-lang-slot">EN</span>
+              <svg class="deck-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 6.25L8 10.25L12 6.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="studio-deck-panel" id="studio-deck-panel" role="region" aria-label="Studio appearance and language" hidden>
+              <div class="deck-section">
+                <div class="deck-section-head">
+                  <span class="deck-section-title">Surface &amp; Ink</span>
+                  <span class="deck-section-hint">4 studio palettes</span>
+                </div>
+                <div class="specimen-grid" role="group" aria-label="Color theme">
+                  <button type="button" class="specimen-card" data-theme-choice="paper" aria-pressed="true">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Chalk</span> <span class="specimen-tone">Light</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="specimen-card" data-theme-choice="graphite" aria-pressed="false">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Obsidian</span> <span class="specimen-tone">Dark</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="specimen-card" data-theme-choice="cobalt" aria-pressed="false">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Swiss</span> <span class="specimen-tone">Red</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+
+                  <button type="button" class="specimen-card" data-theme-choice="forest" aria-pressed="false">
+                    <span class="specimen-preview" aria-hidden="true">
+                      <span class="specimen-preview-top">
+                        <svg class="specimen-mini-mark" viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+                        <span class="specimen-mini-pill"></span>
+                      </span>
+                      <span class="specimen-preview-lines">
+                        <span class="specimen-mini-aa">Aa</span>
+                        <span class="specimen-mini-bars"><span></span><span></span></span>
+                      </span>
+                    </span>
+                    <span class="specimen-meta">
+                      <span><span class="specimen-label">Forest</span> <span class="specimen-tone">Pine</span></span>
+                      <span class="specimen-check" aria-hidden="true"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="deck-section">
+                <div class="deck-section-head">
+                  <span class="deck-section-title">Language</span>
+                  <span class="deck-section-hint">European editions</span>
+                </div>
+                <div class="lang-deck-grid" role="group" aria-label="Site language">
+                  <button type="button" class="lang-tile" data-lang-choice="en" aria-pressed="true"><span class="lang-tile-code">EN</span><span class="lang-tile-name">English</span></button>
+                  <button type="button" class="lang-tile" data-lang-choice="de" aria-pressed="false"><span class="lang-tile-code">DE</span><span class="lang-tile-name">Deutsch</span></button>
+                  <button type="button" class="lang-tile" data-lang-choice="fr" aria-pressed="false"><span class="lang-tile-code">FR</span><span class="lang-tile-name">Français</span></button>
+                  <button type="button" class="lang-tile" data-lang-choice="es" aria-pressed="false"><span class="lang-tile-code">ES</span><span class="lang-tile-name">Español</span></button>
+                  <button type="button" class="lang-tile" data-lang-choice="it" aria-pressed="false"><span class="lang-tile-code">IT</span><span class="lang-tile-name">Italiano</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero home-hero" aria-labelledby="main-heading">
+      <div class="container">
+        <div class="hero-grid hero-grid-reel">
+          <div class="hero-primary">
+            <p class="home-label" data-i18n="hero.eyebrow">Independent creative development studio</p>
+            <h1 id="main-heading" tabindex="-1" data-i18n="hero.title">Your creative vision. Our development.</h1>
+            <p class="hero-lead" data-i18n="hero.lead">
+              We build modern websites and interactive digital experiences for creative agencies, brands and events.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="home-button home-button-primary" data-i18n="hero.ctaProject">Start a project</a>
+              <a href="#work" class="home-button" data-i18n="hero.ctaWork">Explore our work</a>
+            </div>
+          </div>
+
+          <aside class="hero-reel-wrap" aria-label="Twoframe Studio motion reel">
+            <div class="hero-reel-frame">
+              <video
+                id="studio-trailer"
+                class="hero-reel-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="assets/twoframe-trailer-poster.jpg?v=4"
+                width="1280"
+                height="800"
+              >
+                <source src="assets/twoframe-trailer.mp4?v=4" type="video/mp4">
+              </video>
+              <button type="button" class="hero-reel-toggle" id="hero-reel-toggle" aria-pressed="false" aria-label="Pause studio reel">
+                Pause
+              </button>
+            </div>
+          </aside>
+        </div>
+        <ul class="home-proof">
+          <li data-i18n="hero.fixedPricing">Fixed pricing</li>
+          <li data-i18n="hero.directCommunication">Direct communication</li>
+          <li data-i18n="hero.paidTrials">Small paid trials</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services" class="home-services" aria-labelledby="home-services-title">
+      <div class="container">
+        <h2 id="home-services-title" class="visually-hidden" data-i18n="services.title">Our services</h2>
+        <div class="home-services-grid">
+          <a class="home-service-link" href="agencies/" aria-labelledby="home-agency-label home-agency-cta" aria-describedby="home-agency-description home-agency-price">
+            <p class="home-label" id="home-agency-label" data-i18n="services.agencies.label">For agencies</p>
+            <h3 data-i18n="services.agencies.title">Your development partner.</h3>
+            <p id="home-agency-description" data-i18n="services.agencies.desc">Responsive websites, Figma-to-code landing pages and interactive features. White-label work available.</p>
+            <div class="home-service-meta">
+              <span class="home-service-price" id="home-agency-price" data-i18n="services.agencies.price">From $79</span>
+              <span class="home-service-cta" id="home-agency-cta" data-i18n="services.agencies.cta">Explore agency services</span>
+            </div>
+          </a>
+          <a class="home-service-link" href="events/" aria-labelledby="home-events-label home-events-cta" aria-describedby="home-events-description home-events-price">
+            <p class="home-label" id="home-events-label" data-i18n="services.events.label">For events</p>
+            <h3 data-i18n="services.events.title">Better event experiences.</h3>
+            <p id="home-events-description" data-i18n="services.events.desc">Mobile schedules, searchable exhibitor directories and interactive venue maps for festivals and exhibitions.</p>
+            <div class="home-service-meta">
+              <span class="home-service-price" id="home-events-price" data-i18n="services.events.price">From $199</span>
+              <span class="home-service-cta" id="home-events-cta" data-i18n="services.events.cta">Explore event services</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="work.title">Selected Work</h2>
+          <div class="section-note-group">
+            <p class="section-note" data-i18n="work.note">
+              Baseline concept builds demonstrating storefronts, product launches, event catalogs, and mobile festival guides. Open any project directly or inspect desktop and 390px phone views.
+            </p>
+            <a href="portfolio.html" class="editorial-link" data-i18n="work.browseAll">Browse full portfolio &rarr;</a>
+          </div>
+        </div>
+
+        <aside class="ai-concept-notice" role="note">
+          <strong data-i18n="work.aiNoticeTitle">Baseline Concept Demos &middot; AI Imagery</strong>
+          <p data-i18n="work.aiNoticeBody">
+            These demos show only a minimum baseline scope, and all photography was generated with AI for concept presentation. Your live website can include everything you want: any pages, custom logic, integrations, and your real photography.
+          </p>
+        </aside>
+
+        <div class="featured-work-grid" id="featured-work-grid"></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="pricing.title">Pricing</h2>
+          <p class="section-note" data-i18n="pricing.note">
+            Fixed starting rates in USD. Click any item below to assemble a quick estimate for your brief.
+          </p>
+        </div>
+
+        <div class="pricing-tabs-bar">
+          <div class="tablist" role="tablist" aria-label="Client type pricing">
+            <button
+              type="button"
+              id="tab-events"
+              class="tab-btn"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-events"
+              tabindex="0"
+              data-i18n="pricing.tabEvents">
+              Events &amp; Festivals
+            </button>
+            <button
+              type="button"
+              id="tab-agencies"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-agencies"
+              tabindex="-1"
+              data-i18n="pricing.tabAgencies">
+              Creative Agencies
+            </button>
+          </div>
+          <p class="pricing-audience-note" data-i18n="pricing.audienceNote">Event organizers: end-client rates. Agencies: contractor rates.</p>
+        </div>
+
+        <div id="panel-events" class="tab-panel" role="tabpanel" aria-labelledby="tab-events">
+          <h3 class="subsection-heading" data-i18n="pricing.eventsHeading">Event Packages</h3>
+
+          <div class="package-ledger">
+            <article class="package-row">
+              <div class="package-row-head">
+                <div class="package-row-title">
+                  <h4 class="package-name">Starter</h4>
+                  <p class="package-price">$199</p>
+                </div>
+                <p class="package-fit" data-i18n="pricing.starterFit">Single-day or weekend events</p>
+              </div>
+              <ul class="package-row-specs">
+                <li data-i18n="pricing.starterS1">Mobile-friendly event schedule</li>
+                <li data-i18n="pricing.starterS2">Search and day or category filters</li>
+                <li data-i18n="pricing.starterS3">Event branding</li>
+              </ul>
+              <div class="package-row-action">
+                <button
+                  type="button"
+                  class="estimate-toggle-btn"
+                  data-item-id="pkg-starter"
+                  data-item-label="Event Starter Package"
+                  data-min="199"
+                  data-max="199"
+                  data-client-type="Festival or event"
+                  aria-pressed="false"
+                  data-i18n="pricing.addEstimate">
+                  Add to estimate
+                </button>
+              </div>
+            </article>
+
+            <article class="package-row package-row-featured">
+              <div class="package-row-head">
+                <div class="package-row-title">
+                  <h4 class="package-name">Pro</h4>
+                  <p class="package-price">$449</p>
+                </div>
+                <p class="package-fit" data-i18n="pricing.proFit">Multi-track events and exhibitions</p>
+              </div>
+              <ul class="package-row-specs">
+                <li data-i18n="pricing.proS1">Everything in Starter</li>
+                <li data-i18n="pricing.proS2">Searchable exhibitor directory</li>
+                <li data-i18n="pricing.proS3">Interactive venue map and visitor favourites</li>
+                <li data-i18n="pricing.proS4">Sponsor page</li>
+              </ul>
+              <div class="package-row-action">
+                <button
+                  type="button"
+                  class="estimate-toggle-btn"
+                  data-item-id="pkg-pro"
+                  data-item-label="Event Pro Package"
+                  data-min="449"
+                  data-max="449"
+                  data-client-type="Festival or event"
+                  aria-pressed="false"
+                  data-i18n="pricing.addEstimate">
+                  Add to estimate
+                </button>
+              </div>
+            </article>
+
+            <article class="package-row">
+              <div class="package-row-head">
+                <div class="package-row-title">
+                  <h4 class="package-name">Complete</h4>
+                  <p class="package-price">$849</p>
+                </div>
+                <p class="package-fit" data-i18n="pricing.completeFit">Full event website and digital guide</p>
+              </div>
+              <ul class="package-row-specs">
+                <li data-i18n="pricing.completeS1">Everything in Pro</li>
+                <li data-i18n="pricing.completeS2">Event website with visitor information</li>
+                <li data-i18n="pricing.completeS3">Content editing for your team</li>
+                <li data-i18n="pricing.completeS4">30 days of support after launch</li>
+              </ul>
+              <div class="package-row-action">
+                <button
+                  type="button"
+                  class="estimate-toggle-btn"
+                  data-item-id="pkg-complete"
+                  data-item-label="Event Complete Package"
+                  data-min="849"
+                  data-max="849"
+                  data-client-type="Festival or event"
+                  aria-pressed="false"
+                  data-i18n="pricing.addEstimate">
+                  Add to estimate
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <details class="modules-disclosure">
+            <summary data-i18n="pricing.modulesDisclosure">Need a single module instead? View individual event rates ($150–$850)</summary>
+            <div class="table-wrap">
+              <table class="rate-table">
+                <caption>Individual event modules</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="pricing.thModule">Module</th>
+                    <th scope="col" data-i18n="pricing.thScope">Included scope</th>
+                    <th scope="col" data-i18n="pricing.thRate">Rate (USD)</th>
+                    <th scope="col"><span class="visually-hidden">Estimate action</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" data-i18n="pricing.evProg">Programme / Schedule</th>
+                    <td data-i18n="pricing.evProgDesc">Multi-day timetable with time, stage, and tag filters</td>
+                    <td class="mono-num">$150–200</td>
+                    <td class="table-action-cell">
+                      <button type="button" class="row-add-btn" data-item-id="ev-programme" data-item-label="Programme / Schedule" data-min="150" data-max="200" data-client-type="Festival or event" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="pricing.evCat">Exhibitor Catalog</th>
+                    <td data-i18n="pricing.evCatDesc">Searchable cards, categories, and local favorites</td>
+                    <td class="mono-num">$150–250</td>
+                    <td class="table-action-cell">
+                      <button type="button" class="row-add-btn" data-item-id="ev-catalog" data-item-label="Exhibitor Catalog" data-min="150" data-max="250" data-client-type="Festival or event" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="pricing.evMap">Interactive Floor Map</th>
+                    <td data-i18n="pricing.evMapDesc">Clickable SVG booth and stage map linked to listings</td>
+                    <td class="mono-num">$150–350</td>
+                    <td class="table-action-cell">
+                      <button type="button" class="row-add-btn" data-item-id="ev-map" data-item-label="Interactive Floor Map" data-min="150" data-max="350" data-client-type="Festival or event" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="pricing.evSpon">Sponsors Page</th>
+                    <td data-i18n="pricing.evSponDesc">Tiered partner grid with links and campaign tracking</td>
+                    <td class="mono-num">$100–150</td>
+                    <td class="table-action-cell">
+                      <button type="button" class="row-add-btn" data-item-id="ev-sponsors" data-item-label="Sponsors Page" data-min="100" data-max="150" data-client-type="Festival or event" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="pricing.evSite">Festival Website</th>
+                    <td data-i18n="pricing.evSiteDesc">Full promotional site with overview, lineup, and info</td>
+                    <td class="mono-num">$350–650</td>
+                    <td class="table-action-cell">
+                      <button type="button" class="row-add-btn" data-item-id="ev-website" data-item-label="Festival Website" data-min="350" data-max="650" data-client-type="Festival or event" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="pricing.evGuide">Digital Event Guide + App Option</th>
+                    <td data-i18n="pricing.evGuideDesc">Combined programme, catalog, map, mobile web guide &amp; optional mobile app</td>
+                    <td class="mono-num">$550–850</td>
+                    <td class="table-action-cell">
+                      <button type="button" class="row-add-btn" data-item-id="ev-guide" data-item-label="Digital Event Guide + Mobile App Option" data-min="550" data-max="850" data-client-type="Festival or event" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="pricing.evEdit">Editing Panel (add-on)</th>
+                    <td data-i18n="pricing.evEditDesc">Structured JSON/sheet editor for quick schedule updates</td>
+                    <td class="mono-num">+$150–250</td>
+                    <td class="table-action-cell">
+                      <button type="button" class="row-add-btn" data-item-id="ev-editor" data-item-label="Editing Panel (add-on)" data-min="150" data-max="250" data-client-type="Festival or event" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <div id="panel-agencies" class="tab-panel" role="tabpanel" aria-labelledby="tab-agencies" hidden>
+          <p class="agency-intro" data-i18n="pricing.agencyIntro">
+            White-label production rates for design, branding, and marketing studios. Fixed quotes per deliverable after reviewing your Figma file or brief.
+          </p>
+
+          <div class="table-wrap">
+            <table class="rate-table">
+              <caption>Agency contractor rates</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="pricing.thDeliverable">Deliverable</th>
+                  <th scope="col" data-i18n="pricing.thTypicalScope">Typical scope</th>
+                  <th scope="col" data-i18n="pricing.thRate">Rate (USD)</th>
+                  <th scope="col"><span class="visually-hidden">Estimate action</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="pricing.agFixes">Small edits &amp; fixes</th>
+                  <td data-i18n="pricing.agFixesDesc">Layout repairs, responsive cleanup, speed or accessibility fixes</td>
+                  <td class="mono-num"><span data-i18n="pricing.from">From</span> $79</td>
+                  <td class="table-action-cell">
+                    <button type="button" class="row-add-btn" data-item-id="ag-fixes" data-item-label="Small edits &amp; fixes" data-min="79" data-max="79" data-client-type="Creative agency" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="pricing.agModule">Interactive module</th>
+                  <td data-i18n="pricing.agModuleDesc">Custom calculator, filterable directory, configurator, or map</td>
+                  <td class="mono-num"><span data-i18n="pricing.from">From</span> $149</td>
+                  <td class="table-action-cell">
+                    <button type="button" class="row-add-btn" data-item-id="ag-module" data-item-label="Interactive module" data-min="149" data-max="149" data-client-type="Creative agency" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="pricing.agLandDev">Landing page from design</th>
+                  <td data-i18n="pricing.agLandDevDesc">Pixel-accurate Figma to semantic HTML/CSS/JS or React build</td>
+                  <td class="mono-num"><span data-i18n="pricing.from">From</span> $249</td>
+                  <td class="table-action-cell">
+                    <button type="button" class="row-add-btn" data-item-id="ag-landing-dev" data-item-label="Landing page from design" data-min="249" data-max="249" data-client-type="Creative agency" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="pricing.agLandFull">Landing page with design</th>
+                  <td data-i18n="pricing.agLandFullDesc">Direction, layout, copy refinement, and production code</td>
+                  <td class="mono-num"><span data-i18n="pricing.from">From</span> $349</td>
+                  <td class="table-action-cell">
+                    <button type="button" class="row-add-btn" data-item-id="ag-landing-full" data-item-label="Landing page with design" data-min="349" data-max="349" data-client-type="Creative agency" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="pricing.agPromo">Creative promotional website</th>
+                  <td data-i18n="pricing.agPromoDesc">Product or campaign launch with interactive details</td>
+                  <td class="mono-num"><span data-i18n="pricing.from">From</span> $499</td>
+                  <td class="table-action-cell">
+                    <button type="button" class="row-add-btn" data-item-id="ag-promo" data-item-label="Creative promotional website" data-min="499" data-max="499" data-client-type="Creative agency" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="pricing.agMulti">Multi-page website</th>
+                  <td data-i18n="pricing.agMultiDesc">Responsive brand or campaign site with multiple pages</td>
+                  <td class="mono-num"><span data-i18n="pricing.from">From</span> $599</td>
+                  <td class="table-action-cell">
+                    <button type="button" class="row-add-btn" data-item-id="ag-multipage" data-item-label="Multi-page website" data-min="599" data-max="599" data-client-type="Creative agency" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="pricing.agSupport">Monthly support</th>
+                  <td data-i18n="pricing.agSupportDesc">Ongoing updates and agreed improvements</td>
+                  <td class="mono-num"><span data-i18n="pricing.from">From</span> $199<span data-i18n="pricing.perMonth">/month</span></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="pricing.agInteg">Simple integration</th>
+                  <td data-i18n="pricing.agIntegDesc">Form handling, CMS/JSON wiring, analytics, or email hookup</td>
+                  <td class="mono-num">$100–200</td>
+                  <td class="table-action-cell">
+                    <button type="button" class="row-add-btn" data-item-id="ag-integration" data-item-label="Simple integration" data-min="100" data-max="200" data-client-type="Creative agency" aria-pressed="false" data-i18n="pricing.btnAdd">+ Add</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="estimate-bar" class="estimate-bar" hidden>
+          <div class="estimate-summary">
+            <span class="estimate-label" data-i18n="pricing.estScopeLabel">Selected scope</span>
+            <p class="estimate-items" id="estimate-items-text"></p>
+          </div>
+          <div class="estimate-total-group">
+            <span class="estimate-total" id="estimate-total-text"></span>
+            <button type="button" class="estimate-clear-btn" id="estimate-clear-btn" data-i18n="pricing.estClear">Clear</button>
+            <button type="button" class="estimate-send-btn" id="estimate-send-btn" data-i18n="pricing.estSend">
+              Send this scope &darr;
+            </button>
+          </div>
+        </div>
+
+        <p class="terms-note" data-i18n="pricing.terms">
+          All projects include two revision rounds and cross-device QA from 360px phones to desktop. Demo websites illustrate only a baseline minimum: every client site is built with everything you need and your real media.
+        </p>
+      </div>
+    </section>
+
+    <section id="studio" class="section-block">
+      <div class="container">
+        <div class="studio-layout">
+          <div class="studio-intro">
+            <h2 data-i18n="studio.title">Direct execution, zero handoffs</h2>
+            <p data-i18n="studio.intro">
+              You work directly with the developers building your site, with no account managers or subcontracting. Every build is independently checked for keyboard navigation, contrast, and 360px phone rendering before delivery.
+            </p>
+          </div>
+
+          <ol class="process-list">
+            <li class="process-step">
+              <div class="process-content">
+                <h3 data-i18n="studio.s1Title">Brief &amp; fixed quote</h3>
+                <p data-i18n="studio.s1Desc">Send a Figma link, existing site, or event schedule; receive a fixed USD quote within one business day.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <div class="process-content">
+                <h3 data-i18n="studio.s2Title">Lightweight build</h3>
+                <p data-i18n="studio.s2Desc">Semantic HTML/CSS/JS, React, or companion mobile app with structured JSON event data and zero bloat.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <div class="process-content">
+                <h3 data-i18n="studio.s3Title">QA &amp; two revision rounds</h3>
+                <p data-i18n="studio.s3Desc">Verified across phones, tablets, desktops, and keyboard navigation before your review link.</p>
+              </div>
+            </li>
+            <li class="process-step">
+              <div class="process-content">
+                <h3 data-i18n="studio.s4Title">Clean source handoff</h3>
+                <p data-i18n="studio.s4Desc">Full code ownership, simple update notes, and deployment to your host.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="contact" class="contact-band">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2 data-i18n="contact.title">Start a project or send a brief</h2>
+          <p class="contact-copy" data-i18n="contact.copy">
+            Open to small paid trial tasks from $79 as well as full brand sites, event guides, and companion mobile apps. Replies within one business day.
+          </p>
+
+          <div class="direct-email-block">
+            <span class="direct-email-label" data-i18n="contact.directEmail">Direct email</span>
+            <div class="direct-email-row">
+              <a href="mailto:hello@twoframe.studio" class="direct-email-link">hello@twoframe.studio</a>
+              <button type="button" class="copy-email-btn" id="copy-email-btn" data-i18n="contact.copyEmail">Copy email</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form id="brief-form" class="brief-form" data-inquiry-form novalidate>
+            <div class="field-row">
+              <label for="client-name" data-i18n="contact.nameLabel">Your name</label>
+              <input id="client-name" name="name" type="text" autocomplete="name" required>
+              <span class="field-error" id="error-name" hidden></span>
+            </div>
+
+            <div class="field-row">
+              <label for="client-email" data-i18n="contact.emailLabel">Work email</label>
+              <input id="client-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required>
+              <span class="field-error" id="error-email" hidden></span>
+            </div>
+
+            <div class="field-row">
+              <label for="client-type" data-i18n="contact.typeLabel">Who are you working with?</label>
+              <select id="client-type" name="type">
+                <option value="Creative agency" data-i18n="contact.optAgency">Creative agency</option>
+                <option value="Festival or event" data-i18n="contact.optEvent">Festival or event</option>
+                <option value="Brand or independent business" data-i18n="contact.optBrand">Brand or independent business</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <label for="client-scope" data-i18n="contact.scopeLabel">Scope or selected items</label>
+              <input id="client-scope" name="scope" type="text" placeholder="e.g. Landing page, Event Pro Package, Mobile App add-on" data-i18n-placeholder="contact.scopePlaceholder">
+            </div>
+
+            <div class="field-row">
+              <label for="client-notes" data-i18n="contact.notesLabel">Project details</label>
+              <span id="notes-hint" class="field-hint" data-i18n="contact.notesHint">Share everything you want on your site: features, Figma link, current URL, or target launch date.</span>
+              <textarea id="client-notes" name="notes" rows="4" minlength="10" maxlength="2000" aria-describedby="notes-hint" required></textarea>
+              <span class="field-error" id="error-notes" hidden></span>
+            </div>
+
+            <button type="submit" class="submit-btn" id="brief-submit-btn" data-i18n="contact.submit">Send project request</button>
+          </form>
+
+          <div id="brief-confirmation" class="brief-confirmation" hidden tabindex="-1">
+            <div class="brief-confirm-head">
+              <span class="brief-confirm-badge">&#10003; Saved</span>
+              <span class="brief-ref-id" id="brief-ref-id">#TF-2401</span>
+            </div>
+            <h3 class="brief-output-title" data-i18n="contact.confirmTitle">Request sent directly to hello@twoframe.studio</h3>
+            <p class="brief-output-note" data-i18n="contact.confirmNote">
+              We received your brief automatically and will reply to your work email within one business day.
+            </p>
+            <div class="brief-sent-meta" id="brief-sent-meta"></div>
+            <div class="brief-output-actions">
+              <button type="button" id="brief-reset-btn" class="brief-action-secondary" data-i18n="contact.confirmReset">Send another request</button>
+              <a href="mailto:hello@twoframe.studio" id="brief-mailto-fallback" class="brief-fallback-link">Email hello@twoframe.studio directly &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <svg class="footer-mark" width="24" height="19" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+          <path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z" fill="currentColor"/>
+          <path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z" fill="currentColor"/>
+        </svg>
+        <span>&copy; 2026 Twoframe Studio</span>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <span>Two minds. One vision.</span>
+      </div>
+      <nav aria-label="Footer" class="footer-nav">
+        <a href="portfolio.html" data-i18n="nav.portfolio">Portfolio</a>
+        <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
+        <a href="#studio" data-i18n="nav.studio">Studio</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#top" data-i18n="nav.backTop">Back to top &uarr;</a>
+      </nav>
+    </div>
+  </footer>
+
+  <nav class="mobile-dock" aria-label="Mobile navigation">
+    <a href="#top" class="mobile-dock-item" aria-current="page" data-dock-primary>
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 100 80" fill="currentColor"><path d="M4 28 L27 24 L27 63 L75 55 L75 74 L4 74 Z"/><path d="M27 6 L96 6 L96 51 L75 55 L75 16 L27 24 Z"/></svg>
+      </span>
+      <span class="mobile-dock-label" data-i18n="nav.home">Home</span>
+    </a>
+    <a href="portfolio.html" class="mobile-dock-item">
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+      </span>
+      <span class="mobile-dock-label" data-i18n="nav.portfolio">Portfolio</span>
+    </a>
+    <a href="agencies/" class="mobile-dock-item">
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5"/><path d="M3 17.5 12 22l9-4.5"/></svg>
+      </span>
+      <span class="mobile-dock-label" data-i18n="nav.agencies">Agencies</span>
+    </a>
+    <a href="events/" class="mobile-dock-item">
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+      </span>
+      <span class="mobile-dock-label" data-i18n="nav.events">Events</span>
+    </a>
+    <a href="#contact" class="mobile-dock-item" data-dock-contact>
+      <span class="mobile-dock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.5-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+      </span>
+      <span class="mobile-dock-label" data-i18n="nav.contact">Contact</span>
+    </a>
+  </nav>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

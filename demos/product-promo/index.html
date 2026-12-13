@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MONO-02 | Kinetik Audio Milled Analog Desktop Synthesizer</title>
+  <meta name="description" content="MONO-02 by Kinetik Audio. Dual-oscillator analog desktop voice milled from 6061-T6 aluminum with interactive Web Audio sequencer and hardware configurator.">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="tf-preview-strip" id="tf-demo-pill">
+    <span>Twoframe Studio &middot; Concept Demo</span>
+    <a href="../../portfolio.html">&larr; Back to Portfolio</a>
+  </div>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to hardware overview</a>
+
+  <header class="hw-header">
+    <div class="container hw-header-inner">
+      <a href="#overview" class="hw-brand">
+        <span class="hw-brand-maker">KINETIK AUDIO</span>
+        <span class="hw-brand-sep">/</span>
+        <span class="hw-brand-model">MONO-02</span>
+      </a>
+
+      <nav class="hw-nav" aria-label="Hardware sections">
+        <ul class="hw-nav-list">
+          <li><a href="#overview">01 Form</a></li>
+          <li><a href="#synth">02 Live Synth</a></li>
+          <li><a href="#studio">03 Studio</a></li>
+          <li><a href="#specs">04 Specs</a></li>
+        </ul>
+      </nav>
+
+      <div class="hw-header-actions">
+        <a href="#configure" class="hw-cta-btn">Configure &middot; $349</a>
+        <button type="button" class="hw-menu-toggle" id="hw-menu-toggle" aria-expanded="false" aria-controls="hw-mobile-drawer">Menu</button>
+      </div>
+    </div>
+
+    <div id="hw-mobile-drawer" class="hw-mobile-drawer" hidden>
+      <ul class="hw-mobile-links">
+        <li><a href="#overview">01 Form &amp; Hardware</a></li>
+        <li><a href="#synth">02 Playable Live Synth</a></li>
+        <li><a href="#studio">03 Engineering Monograph</a></li>
+        <li><a href="#specs">04 CAD Specifications</a></li>
+        <li><a href="#configure">05 Finish &amp; Batch 02 Configurator</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 01. Centered Architectural Hardware Pedestal -->
+    <section id="overview" class="hero-monograph">
+      <div class="container hero-centered">
+        <p class="batch-stamp">KINETIK AUDIO &middot; BATCH 02 RESERVATIONS OPEN &middot; 6061-T6 ALUMINUM</p>
+        <h1 id="main-heading" tabindex="-1">MONO-02</h1>
+        <p class="hero-standfirst">
+          Dual-oscillator desktop analog voice milled from solid aluminum. Audition the live Web Audio engine below.
+        </p>
+
+        <div class="hero-cta-pair">
+          <a href="#synth" class="btn-terracotta">Audition Live Synth &darr;</a>
+          <a href="#configure" class="btn-outline-graphite">Configure Unit &middot; $349</a>
+        </div>
+
+        <div class="cad-pedestal">
+          <div class="cad-dims-strip">
+            <span>214 MM W</span>
+            <span>132 MM D</span>
+            <span>24 MM H</span>
+            <span>620 G BILLET</span>
+          </div>
+
+          <div class="hotspot-canvas">
+            <img
+              src="assets/mono-hero.jpg"
+              alt="MONO-02 brushed aluminum desktop synthesizer with off-white and signal-terracotta rotary encoders on concrete bench"
+              width="1408"
+              height="792">
+
+            <button type="button" class="cad-pin" style="left: 39%; top: 53%;" data-hotspot="vco" aria-pressed="true" aria-label="01 Dual VCO Encoders">01</button>
+            <button type="button" class="cad-pin" style="left: 62%; top: 34%;" data-hotspot="speaker" aria-pressed="false" aria-label="02 Reference Speaker">02</button>
+            <button type="button" class="cad-pin" style="left: 56%; top: 67%;" data-hotspot="patch" aria-pressed="false" aria-label="03 CV and Sync I/O">03</button>
+            <button type="button" class="cad-pin" style="left: 25%; top: 46%;" data-hotspot="chassis" aria-pressed="false" aria-label="04 Unibody Chassis">04</button>
+          </div>
+
+          <div class="cad-readout-bar">
+            <div class="cad-tab-row" role="group" aria-label="Inspect chassis engineering details">
+              <button type="button" class="cad-tab" data-hotspot="vco" aria-pressed="true">01 Dual VCO</button>
+              <button type="button" class="cad-tab" data-hotspot="speaker" aria-pressed="false">02 Speaker</button>
+              <button type="button" class="cad-tab" data-hotspot="patch" aria-pressed="false">03 3.5mm CV</button>
+              <button type="button" class="cad-tab" data-hotspot="chassis" aria-pressed="false">04 Unibody</button>
+            </div>
+            <div class="cad-readout-copy" aria-live="polite">
+              <strong id="hs-title">01 / Stepped Aluminum Detent Encoders</strong>
+              <p id="hs-desc">Smooth weighted pots sweep VCO pitch, sub-octave blend, and resonant ladder cutoff without menu diving.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Playable Dark Anodized Web Audio Synth Bench -->
+    <section id="synth" class="synth-bench-section" aria-labelledby="synth-heading">
+      <div class="container">
+        <div class="synth-section-head">
+          <div>
+            <p class="mono-emerald">LIVE BROWSER AUDIO ENGINE</p>
+            <h2 id="synth-heading">Touch the signal path before pre-ordering.</h2>
+          </div>
+          <p class="synth-note">
+            Real-time Web Audio subtractive synth matching MONO-02's architecture: VCO + low-pass filter, BBD-style delay, 8-step sequencer, and playable keyboard.
+          </p>
+        </div>
+
+        <div class="faceplate-chassis">
+          <div class="faceplate-top-row">
+            <div class="presets-cluster">
+              <span class="fp-label">FACTORY PATCHES</span>
+              <div class="preset-buttons" role="group" aria-label="Select synthesizer factory patch">
+                <button type="button" class="patch-btn" data-patch="berlin" aria-pressed="true">01 Berlin Bass</button>
+                <button type="button" class="patch-btn" data-patch="brass" aria-pressed="false">02 Warm Brass</button>
+                <button type="button" class="patch-btn" data-patch="arp" aria-pressed="false">03 Glass Arp</button>
+                <button type="button" class="patch-btn" data-patch="acid" aria-pressed="false">04 Sub Acid</button>
+              </div>
+            </div>
+
+            <div class="scope-box">
+              <div class="scope-header">
+                <span>OUTPUT SCOPE</span>
+                <span id="audio-status-text">IDLE &middot; PRESS PLAY OR A KEY</span>
+              </div>
+              <canvas id="oscilloscope" width="420" height="84" aria-label="Live synthesizer waveform oscilloscope"></canvas>
+            </div>
+          </div>
+
+          <!-- Transport + Voice Parameters -->
+          <div class="synth-controls-grid">
+            <div class="ctrl-module">
+              <span class="fp-label">TRANSPORT &amp; TEMPO</span>
+              <div class="transport-pair">
+                <button type="button" class="btn-play-seq" id="seq-play-btn" aria-pressed="false">Play Sequence</button>
+                <span class="bpm-readout" id="bpm-readout">116 BPM</span>
+              </div>
+              <label for="bpm-slider" class="visually-hidden">Sequencer tempo BPM</label>
+              <input id="bpm-slider" type="range" min="75" max="160" value="116">
+            </div>
+
+            <div class="ctrl-module">
+              <span class="fp-label">OSCILLATOR WAVE</span>
+              <div class="wave-pills" role="group" aria-label="Select oscillator waveform">
+                <button type="button" class="wave-btn" data-wave="sawtooth" aria-pressed="true">Saw</button>
+                <button type="button" class="wave-btn" data-wave="square" aria-pressed="false">Pulse</button>
+                <button type="button" class="wave-btn" data-wave="triangle" aria-pressed="false">Triangle</button>
+              </div>
+            </div>
+
+            <div class="ctrl-module">
+              <div class="fp-split">
+                <label for="cutoff-slider" class="fp-label">FILTER CUTOFF</label>
+                <span class="mono-val" id="cutoff-val">1,450 Hz</span>
+              </div>
+              <input id="cutoff-slider" type="range" min="180" max="4800" step="20" value="1450">
+            </div>
+
+            <div class="ctrl-module">
+              <div class="fp-split">
+                <label for="res-slider" class="fp-label">RESONANCE / DELAY</label>
+                <span class="mono-val" id="res-val">Q 4.5 &middot; 25%</span>
+              </div>
+              <div class="dual-sliders">
+                <input id="res-slider" type="range" min="0.5" max="14" step="0.5" value="4.5" aria-label="Filter resonance">
+                <input id="delay-slider" type="range" min="0" max="0.65" step="0.05" value="0.25" aria-label="Tape delay mix">
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 8-Step Sequencer -->
+          <div class="sequencer-rack">
+            <div class="rack-head">
+              <span class="fp-label">8-STEP SEQUENCER</span>
+              <span class="rack-hint">Click pad to mute step &middot; change pitch per step</span>
+            </div>
+            <div class="steps-grid" id="steps-grid"></div>
+          </div>
+
+          <!-- Playable 1-Octave Tactile Keyboard -->
+          <div class="keyboard-rack">
+            <div class="rack-head">
+              <span class="fp-label">PLAYABLE VOICE KEYBOARD (C3–C4)</span>
+              <span class="rack-hint">Click/tap keys or type A W S E D F T G Y H U J K</span>
+            </div>
+            <div class="synth-keyboard" id="synth-keyboard" role="group" aria-label="One-octave synthesizer keyboard"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Engineering Monograph & Desk Showcase -->
+    <section id="studio" class="studio-monograph" aria-labelledby="studio-heading">
+      <div class="container studio-grid">
+        <div class="studio-photo-sticky">
+          <figure class="studio-frame">
+            <img
+              src="assets/mono-desk.jpg"
+              alt="MONO-02 aluminum synthesizer on birch studio desk beside coiled studio headphones and grid notebook"
+              width="1408"
+              height="792"
+              loading="lazy">
+            <figcaption>Factory desk integration &middot; 3.5mm Eurorack CV/Gate, DIN sync, and class-compliant USB-C MIDI.</figcaption>
+          </figure>
+        </div>
+
+        <div class="studio-chapters">
+          <p class="mono-terracotta">INDUSTRIAL DESIGN PHILOSOPHY</p>
+          <h2 id="studio-heading">Built like test instrumentation, not disposable consumer plastic.</h2>
+
+          <article class="eng-chapter">
+            <span class="chap-num">01</span>
+            <div>
+              <h3>CNC-Milled 6061-T6 Monoblock</h3>
+              <p>Each enclosure starts as a solid billet machined over 42 minutes, bead-blasted, and clear-anodized so scratches age cleanly on tour desks.</p>
+            </div>
+          </article>
+
+          <article class="eng-chapter">
+            <span class="chap-num">02</span>
+            <div>
+              <h3>One Function Per Control</h3>
+              <p>Zero OLED sub-menus or shift-layer acrobatics. Every modulation depth, step pitch, and filter resonance sits on its own mechanical stem.</p>
+            </div>
+          </article>
+
+          <article class="eng-chapter">
+            <span class="chap-num">03</span>
+            <div>
+              <h3>14-Hour Field Battery &amp; Monitor</h3>
+              <p>Built-in high-excursion reference driver lets you sketch basslines on trains or hotel desks without packing external monitors or wall warts.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. CAD Specifications Table -->
+    <section id="specs" class="specs-section" aria-labelledby="specs-heading">
+      <div class="container">
+        <div class="specs-head">
+          <p class="mono-terracotta">TECHNICAL SPECIFICATION SHEET</p>
+          <h2 id="specs-heading">Component &amp; Electrical Architecture</h2>
+        </div>
+
+        <div class="specs-columns">
+          <div class="spec-card">
+            <h3>Audio Signal Path</h3>
+            <dl class="spec-dl">
+              <div><dt>Oscillators</dt><dd>2x Discrete analog VCO + sub-oscillator</dd></div>
+              <div><dt>Waveforms</dt><dd>Saw, variable pulse width, triangle</dd></div>
+              <div><dt>Filter</dt><dd>24 dB/oct resonant ladder low-pass</dd></div>
+              <div><dt>Effects</dt><dd>Clocked BBD-style short tape delay</dd></div>
+            </dl>
+          </div>
+
+          <div class="spec-card">
+            <h3>Sequencer &amp; Patching</h3>
+            <dl class="spec-dl">
+              <div><dt>Internal Seq</dt><dd>8-step pitch + gate + tie memory (16 slots)</dd></div>
+              <div><dt>Analog I/O</dt><dd>3.5mm CV In/Out (1V/oct), Gate, Clock</dd></div>
+              <div><dt>Audio Out</dt><dd>6.35mm balanced mono + 3.5mm headphones</dd></div>
+              <div><dt>Digital</dt><dd>USB-C MIDI + firmware updater</dd></div>
+            </dl>
+          </div>
+
+          <div class="spec-card">
+            <h3>Physical &amp; Power</h3>
+            <dl class="spec-dl">
+              <div><dt>Chassis</dt><dd>Bead-blasted 6061-T6 aluminum billet</dd></div>
+              <div><dt>Footprint</dt><dd>214 &times; 132 &times; 24 mm &middot; 620 g</dd></div>
+              <div><dt>Battery</dt><dd>3,200 mAh Li-Po (14h runtime)</dd></div>
+              <div><dt>Box Contents</dt><dd>MONO-02, braided USB-C, printed manual</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Interactive Finish & Accessories Configurator -->
+    <section id="configure" class="config-section" aria-labelledby="config-heading">
+      <div class="container config-grid">
+        <div class="config-visual-col">
+          <p class="mono-terracotta">BATCH 02 ALLOCATION &middot; SHIPS SEP 2027</p>
+          <h2 id="config-heading">Configure MONO-02</h2>
+          <p class="config-sub">Select anodized chassis finish and modular field accessories for your Batch 02 unit reservation.</p>
+
+          <div class="finish-preview-card" id="finish-preview-card" data-finish="silver">
+            <img src="assets/mono-hero.jpg" alt="Configured MONO-02 unit finish preview" width="1408" height="792" loading="lazy">
+            <div class="finish-badge-strip">
+              <span class="swatch-dot" id="finish-swatch-dot"></span>
+              <span id="finish-badge-label">Anodized Raw Silver &middot; Terracotta Encoders</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-controls-card">
+          <div class="cfg-block">
+            <span class="cfg-label">01 / Chassis Finish</span>
+            <div class="finish-options">
+              <label class="finish-radio">
+                <input type="radio" name="hw-finish" value="silver" data-price="349" checked>
+                <div>
+                  <strong>Anodized Raw Silver</strong>
+                  <span>Natural bead-blasted aluminum &middot; $349</span>
+                </div>
+              </label>
+              <label class="finish-radio">
+                <input type="radio" name="hw-finish" value="obsidian" data-price="369">
+                <div>
+                  <strong>Matte Obsidian Edition</strong>
+                  <span>Hard-anodized dark slate &middot; $369</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="cfg-block">
+            <span class="cfg-label">02 / Optional Studio &amp; Field Add-ons</span>
+            <div class="addon-checks">
+              <label class="addon-check">
+                <input type="checkbox" class="hw-addon" value="EVA Field Case" data-price="45">
+                <span>Molded EVA Field Case</span>
+                <strong>+$45</strong>
+              </label>
+              <label class="addon-check">
+                <input type="checkbox" class="hw-addon" value="CV Patch Pack (6x)" data-price="24">
+                <span>Braided 3.5mm CV Patch Cable Pack (6x)</span>
+                <strong>+$24</strong>
+              </label>
+              <label class="addon-check">
+                <input type="checkbox" class="hw-addon" value="Aluminum Desk Stand" data-price="32">
+                <span>15&deg; Brushed Aluminum Desk Stand</span>
+                <strong>+$32</strong>
+              </label>
+            </div>
+          </div>
+
+          <div class="cfg-summary-box">
+            <div class="cfg-total-line">
+              <span>Configured Total (USD)</span>
+              <strong id="cfg-total-price">$349</strong>
+            </div>
+            <p class="cfg-meta-note" id="cfg-summary-desc">Anodized Raw Silver &middot; Includes 2-year hardware warranty &amp; worldwide courier option.</p>
+            <button type="button" class="btn-terracotta cfg-reserve-btn" id="open-reserve-btn">Reserve Batch 02 Unit &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hw-footer">
+    <div class="container hw-footer-grid">
+      <div>
+        <strong class="hw-footer-brand">KINETIK AUDIO</strong>
+        <p>Independent hardware instrument workshop in Stockholm &amp; Berlin. Product monograph demo built by Twoframe Studio.</p>
+      </div>
+      <div>
+        <h4>Engineering</h4>
+        <ul>
+          <li><a href="#overview">01 Mechanical Form</a></li>
+          <li><a href="#synth">02 Web Audio Engine</a></li>
+          <li><a href="#specs">04 CAD Specification</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Batch 02 &amp; Support</h4>
+        <ul>
+          <li><a href="#configure">Configure Unit ($349)</a></li>
+          <li>2-Year Carry-In Warranty</li>
+          <li>Schematic &amp; MIDI CC Reference</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reservation Modal -->
+  <dialog id="reserve-dialog" class="reserve-dialog" closedby="any" aria-labelledby="reserve-title">
+    <div class="reserve-shell">
+      <button type="button" class="dialog-close-x" id="close-reserve-btn" aria-label="Close reservation dialog">&times;</button>
+      <p class="mono-terracotta">BATCH 02 ALLOCATION REQUEST (DEMO)</p>
+      <h2 id="reserve-title">Reserve Your MONO-02</h2>
+      <p class="reserve-config-line" id="reserve-config-line"></p>
+
+      <form id="reserve-form" class="reserve-form" novalidate>
+        <div class="rf-field">
+          <label for="rf-name">Studio or Musician Name</label>
+          <input id="rf-name" type="text" placeholder="e.g. Henrik Lind" required>
+        </div>
+        <div class="rf-field">
+          <label for="rf-email">Notification Email</label>
+          <input id="rf-email" type="email" placeholder="you@studio.se" required>
+        </div>
+        <button type="submit" class="btn-terracotta">Log Demo Reservation (No Payment)</button>
+        <p id="reserve-feedback" class="reserve-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
