@@ -1,6 +1,13 @@
 # Twoframe Studio
 
-[Public website](https://twoframe-studio.fragrantcomet10.chatgpt.site/) · [Portfolio](https://twoframe-studio.fragrantcomet10.chatgpt.site/portfolio)
+Planned origin: https://twoframe.tech/ · Planned inbox: hello@twoframe.tech
+
+## Launch checklist
+
+1. Register the domain and connect it to the current Sites project. Verify TLS and all four demo paths. Do not send prospects links before this step.
+2. Configure the mailbox with MX, SPF, DKIM and DMARC. Check delivery and replies from an unrelated external account.
+3. Set inboxVerified to true in domain.js only after that test. Deploy again. The local draft builder still does not submit requests.
+4. Production metadata and the footer link activate only on twoframe.tech or www.twoframe.tech. Preview paths stay relative.
 
 Static HTML, CSS and JavaScript. Serve the repository over HTTP so that both event guides can load their local JSON datasets. No production dependencies or build step.
 

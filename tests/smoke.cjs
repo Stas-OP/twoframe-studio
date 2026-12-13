@@ -43,3 +43,12 @@ for(const file of ['index.html','portfolio.html','agencies/index.html','events/i
  w.close()
 }
 })()
+
+for (const host of ['twoframe.tech','www.twoframe.tech','preview.invalid']) {
+  const dom = new JSDOM(read('index.html'), {url:'https://' + host + '/?scope=test#contact',runScripts:'outside-only'});
+  const doc = dom.window.document;
+  dom.window.eval(read('domain.js'));
+  assert.equal(doc.querySelector('link[rel=canonical]')?.href,host==='preview.invalid'?undefined:'https://twoframe.tech/');
+  assert(!doc.querySelector('a[href^="mailto:"]'));
+  dom.window.close();
+}
