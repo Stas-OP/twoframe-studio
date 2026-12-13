@@ -3173,3 +3173,19 @@ dialog::backdrop {
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   #feature-link:hover img,.featured-work-media a:hover img,.showcase-media:hover img {transform:scale(1.028)}
 }
+
+.home-hero .hero-primary h1 {letter-spacing:-.038em}
+.feature-arrow {height:1em;width:1em}
+.feature-arrow svg {display:block;width:100%;height:100%}
+.portfolio-hero {padding-block:clamp(2rem,4vw,4rem) 2rem}
+.portfolio-hero .hero-lead {max-width:38ch;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.45}
+.portfolio-hero + .section-block {padding-top:2rem}
+.project-strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.project-strip a {display:grid;overflow:hidden;position:relative;isolation:isolate;border-radius:6px;aspect-ratio:1.55;align-items:end;color:#fff;text-decoration:none;padding:1rem;font:600 clamp(1.05rem,1.7vw,1.6rem)/1.15 var(--font-display)}
+.project-strip img,.project-strip a::before {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.project-strip a::before {content:"";z-index:-1;background:linear-gradient(0deg,#08090ae0,transparent 65%)}
+.project-strip a:hover {color:#ffd357}
+@media(max-width:760px) {
+ .project-strip {grid-template-columns:1fr 1fr;gap:.6rem}
+ .project-strip a {aspect-ratio:1.25;padding:.7rem}
+}

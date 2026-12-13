@@ -908,3 +908,7 @@ dialog::backdrop { background: rgba(11, 30, 48, 0.62); backdrop-filter: blur(3px
  .hero-kicker {font-size:.8rem;letter-spacing:.085em}
  .lot-caption-card {width:100%;max-width:none}
 }
+@media(max-width:760px) {
+ .hero-scrim {background:linear-gradient(180deg,#14100c3d,#14100cb8 27%,#14100c9c 70%,#14100c52)}
+ .hero-editorial h1 {letter-spacing:-.02em}
+}

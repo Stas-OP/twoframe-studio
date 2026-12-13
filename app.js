@@ -359,7 +359,7 @@
       const statusClass = isLive ? 'status-tag status-tag-live' : 'status-tag';
 
       const mediaMarkup = item.previewImage
-        ? `<img src="${item.previewImage}" alt="${item.previewAlt || item.title + ' preview screenshot'}" loading="lazy">`
+        ? `<img src="${item.previewImage}" alt="${item.previewAlt || item.title + ' preview'}" loading="lazy">`
         : `
           <div class="specimen-frame">
             <div class="specimen-top">
@@ -712,7 +712,7 @@
     function setFilmMode(show) {
       film.hidden = !show;
       link.hidden = show;
-      toggleFilm.textContent = show ? '← Projects' : '▶ Studio film';
+      toggleFilm.textContent = show ? '← Projects' : 'Play studio film';
       if (show) film.play().catch(() => {});
       else film.pause();
     }
