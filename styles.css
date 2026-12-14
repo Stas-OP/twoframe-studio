@@ -3189,3 +3189,8 @@ dialog::backdrop {
  .project-strip {grid-template-columns:1fr 1fr;gap:.6rem}
  .project-strip a {aspect-ratio:1.25;padding:.7rem}
 }
+
+.policy-links {display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;margin-top:1.4rem;padding-block:1rem;border-top:1px solid var(--dark-rule)}
+.policy-links a,.contact-band .policy-link {color:var(--dark-ink);text-underline-offset:.25em}
+.policy-links a {display:inline-flex;align-items:center;min-height:44px}
+.policy-links a:hover,.contact-band .policy-link:hover {color:var(--dark-accent)}
